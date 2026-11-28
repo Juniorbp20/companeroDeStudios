@@ -151,8 +151,7 @@
             android:layout_marginTop="20dp"
             android:layout_marginBottom="10dp"
             android:text="@string/dashboard_section_stats"
-            android:textSize="17sp"
-            android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.StudyBuddy.Section" />
 
         <!-- 2x2 Stats Grid -->
         <LinearLayout
@@ -163,12 +162,12 @@
             <!-- Card 1: Study Time -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_stat_study_time"
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.StudyBuddy.Card.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="20dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -178,19 +177,21 @@
                     android:padding="14dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_hourglass"
-                        app:tint="#4F46E5" />
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="@color/icon_bg_primary"
+                        android:padding="9dp"
+                        app:tint="?attr/colorPrimary" />
 
                     <TextView
                         android:id="@+id/text_stat_study_time"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
+                        android:textAppearance="@style/TextAppearance.StudyBuddy.Number"
                         tools:text="50 min" />
 
                     <TextView
@@ -206,12 +207,12 @@
             <!-- Card 2: Pomodoros Today -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_stat_pomodoros"
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.StudyBuddy.Card.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="20dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -221,19 +222,21 @@
                     android:padding="14dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_nav_pomodoro"
-                        app:tint="#EF4444" />
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="@color/icon_bg_secondary"
+                        android:padding="9dp"
+                        app:tint="?attr/colorSecondary" />
 
                     <TextView
                         android:id="@+id/text_stat_pomodoros"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
+                        android:textAppearance="@style/TextAppearance.StudyBuddy.Number"
                         tools:text="2" />
 
                     <TextView
@@ -256,12 +259,12 @@
             <!-- Card 3: Completed Tasks Today -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_stat_completed"
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.StudyBuddy.Card.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="20dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -271,19 +274,21 @@
                     android:padding="14dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_check_circle"
-                        app:tint="#10B981" />
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="@color/icon_bg_success"
+                        android:padding="9dp"
+                        app:tint="@color/status_success" />
 
                     <TextView
                         android:id="@+id/text_stat_completed_tasks"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
+                        android:textAppearance="@style/TextAppearance.StudyBuddy.Number"
                         tools:text="4" />
 
                     <TextView
@@ -299,12 +304,12 @@
             <!-- Card 4: Pending Tasks -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_stat_pending"
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.StudyBuddy.Card.Tonal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="20dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
@@ -314,19 +319,21 @@
                     android:padding="14dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_pending_actions"
-                        app:tint="#F59E0B" />
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="@color/icon_bg_tertiary"
+                        android:padding="9dp"
+                        app:tint="?attr/colorTertiary" />
 
                     <TextView
                         android:id="@+id/text_stat_pending_tasks"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textSize="22sp"
-                        android:textStyle="bold"
+                        android:textAppearance="@style/TextAppearance.StudyBuddy.Number"
                         tools:text="3" />
 
                     <TextView
@@ -429,8 +436,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
                         android:text="@string/dashboard_trends_title"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.StudyBuddy.Section" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -472,7 +478,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_hero_card"
+                android:background="@drawable/bg_focus_card"
                 android:padding="18dp">
 
                 <ImageView
@@ -483,7 +489,7 @@
                     android:src="@drawable/ic_nav_pomodoro"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:tint="#FFFFFF" />
+                    app:tint="@color/game_on_hero" />
 
                 <TextView
                     android:id="@+id/text_quick_start_title"
@@ -491,7 +497,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:text="@string/dashboard_quick_start_title"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/game_on_hero"
                     android:textSize="17sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -505,7 +511,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_marginTop="2dp"
                     android:text="@string/dashboard_quick_start_subtitle"
-                    android:textColor="#E0E7FF"
+                    android:textColor="@color/game_on_hero_secondary"
                     android:textSize="13sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/image_pomodoro_badge"
@@ -524,7 +530,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:textColor="#E0E7FF"
+                        android:textColor="@color/game_on_hero_secondary"
                         android:textSize="12sp"
                         tools:text="2 sesiones hoy" />
 
@@ -533,13 +539,13 @@
                         style="@style/Widget.StudyBuddy.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:backgroundTint="#FFFFFF"
+                        android:backgroundTint="@color/game_on_hero"
                         android:text="@string/dashboard_quick_start_btn"
-                        android:textColor="#4F46E5"
+                        android:textColor="@color/game_focus_end"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:icon="@drawable/ic_play_arrow"
-                        app:iconTint="#4F46E5" />
+                        app:iconTint="@color/game_focus_end" />
                 </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -558,8 +564,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/dashboard_upcoming_tasks"
-                android:textSize="17sp"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.StudyBuddy.Section" />
 
             <Button
                 android:id="@+id/btn_view_all_tasks"
@@ -597,7 +602,7 @@
                 android:layout_height="48dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_check_circle"
-                app:tint="#10B981" />
+                app:tint="@color/status_success" />
 
             <TextView
                 android:layout_width="wrap_content"

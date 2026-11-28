@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
+import androidx.core.content.ContextCompat
 import android.view.ViewGroup
 import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.DiffUtil
@@ -84,7 +85,7 @@ class TaskAdapter(
             }
             binding.layoutCategoryBadge.background = badgeBackground
 
-            binding.imagePriority.setColorFilter(priorityColor(task.priority))
+            binding.imagePriority.setColorFilter(priorityColor(binding.root.context, task.priority))
 
             val completed = task.isCompleted
             val overdue = !completed && DateUtils.isOverdue(task.dueDate)
@@ -93,7 +94,7 @@ class TaskAdapter(
             binding.layoutMetadataRow.alpha = if (completed) 0.5f else 1f
             binding.textViewOverdue.visibility = if (overdue) View.VISIBLE else View.GONE
             if (overdue) {
-                binding.textViewTaskDate.setTextColor(Color.parseColor("#DC2626"))
+                binding.textViewTaskDate.setTextColor(ContextCompat.getColor(binding.root.context, R.color.status_overdue))
             } else {
                 binding.textViewTaskDate.setTextColor(
                     com.google.android.material.color.MaterialColors.getColor(
@@ -115,11 +116,15 @@ class TaskAdapter(
         return category?.color ?: CategoryEntity.DEFAULT_COLOR
     }
 
-    private fun priorityColor(priority: Int): Int = when (priority) {
-        Priority.HIGH -> Color.parseColor("#E53935")
-        Priority.MEDIUM -> Color.parseColor("#FB8C00")
-        else -> Color.parseColor("#43A047")
-    }
+    private fun priorityColor(context: android.content.Context, priority: Int): Int =
+        ContextCompat.getColor(
+            context,
+            when (priority) {
+                Priority.HIGH -> R.color.priority_high
+                Priority.MEDIUM -> R.color.priority_medium
+                else -> R.color.priority_low
+            }
+        )
 
     companion object {
         private val DIFF_CALLBACK = object : DiffUtil.ItemCallback<Task>() {

@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
+import androidx.core.content.ContextCompat
 import android.view.ViewGroup
 import androidx.core.graphics.ColorUtils
 import androidx.recyclerview.widget.DiffUtil
@@ -78,18 +79,21 @@ class UpcomingTaskAdapter(
             binding.layoutUpcomingCategoryBadge.background = badgeBackground
 
             // Priority indicator
-            val priorityColor = when (task.priority) {
-                Priority.HIGH -> Color.parseColor("#EF4444")
-                Priority.MEDIUM -> Color.parseColor("#F59E0B")
-                else -> Color.parseColor("#10B981")
-            }
+            val priorityColor = ContextCompat.getColor(
+                context,
+                when (task.priority) {
+                    Priority.HIGH -> R.color.priority_high
+                    Priority.MEDIUM -> R.color.priority_medium
+                    else -> R.color.priority_low
+                }
+            )
             binding.imageUpcomingPriority.setColorFilter(priorityColor)
 
             // Overdue check
             val isOverdue = !task.isCompleted && DateUtils.isOverdue(task.dueDate)
             binding.textUpcomingOverdue.visibility = if (isOverdue) View.VISIBLE else View.GONE
             if (isOverdue) {
-                binding.textUpcomingDate.setTextColor(Color.parseColor("#DC2626"))
+                binding.textUpcomingDate.setTextColor(ContextCompat.getColor(context, R.color.status_overdue))
             } else {
                 binding.textUpcomingDate.setTextColor(
                     com.google.android.material.color.MaterialColors.getColor(

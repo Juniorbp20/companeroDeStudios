@@ -7,9 +7,9 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="6dp"
     android:layout_marginVertical="5dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:strokeColor="?attr/colorSurfaceVariant"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:strokeColor="?attr/colorOutline"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -21,7 +21,7 @@
         <!-- Category color indicator bar on left edge -->
         <View
             android:id="@+id/view_category_indicator"
-            android:layout_width="5dp"
+            android:layout_width="6dp"
             android:layout_height="0dp"
             android:background="@drawable/bg_category_bar"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -75,7 +75,7 @@
                 android:background="@drawable/bg_category_badge"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="7dp"
+                android:paddingHorizontal="9dp"
                 android:paddingVertical="3dp">
 
                 <ImageView
@@ -138,10 +138,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:background="@drawable/bg_overdue_badge"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="8dp"
                 android:paddingVertical="2dp"
                 android:text="@string/task_overdue_badge"
-                android:textColor="#DC2626"
+                android:textColor="@color/status_overdue"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 android:visibility="gone"
@@ -168,6 +168,7 @@
             android:contentDescription="Eliminar tarea"
             android:padding="8dp"
             android:src="@drawable/ic_delete"
+            app:tint="?attr/colorOnSurfaceVariant"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

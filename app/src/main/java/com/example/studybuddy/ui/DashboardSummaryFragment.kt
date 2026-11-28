@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -131,8 +132,8 @@ class DashboardSummaryFragment : Fragment(), UpcomingTaskAdapter.OnUpcomingTaskC
         binding.progressDailyGoal.progress = percent
 
         val primaryColor = MaterialColors.getColor(binding.root, com.google.android.material.R.attr.colorPrimary)
-        val successColor = Color.parseColor("#10B981")
-        val warningColor = Color.parseColor("#F59E0B")
+        val successColor = ContextCompat.getColor(context, R.color.status_success)
+        val warningColor = ContextCompat.getColor(context, R.color.status_warning)
 
         if (isMet) {
             binding.imageGoalStatus.setImageResource(R.drawable.ic_check_circle)
