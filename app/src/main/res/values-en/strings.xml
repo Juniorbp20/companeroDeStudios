@@ -417,4 +417,6 @@
     <string name="add_priority_low">🟢 Low</string>
     <string name="add_priority_medium">🟡 Medium</string>
     <string name="add_priority_high">🔴 High</string>
+    <string name="chart_subtitle">Tasks completed in the last 7 days · today in coral</string>
+    <string name="calendar_empty_friendly">🌤️ Free day: no tasks for this date</string>
 </resources>

@@ -417,4 +417,6 @@
     <string name="add_priority_low">🟢 Baja</string>
     <string name="add_priority_medium">🟡 Media</string>
     <string name="add_priority_high">🔴 Alta</string>
+    <string name="chart_subtitle">Tareas completadas en los últimos 7 días · hoy en coral</string>
+    <string name="calendar_empty_friendly">🌤️ Día libre: no tienes tareas para esta fecha</string>
 </resources>

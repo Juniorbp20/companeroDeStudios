@@ -5,18 +5,22 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
     tools:context=".CalendarActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fitsSystemWindows="true">
+        android:background="?android:attr/colorBackground"
+        android:fitsSystemWindows="true"
+        app:elevation="0dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="@string/calendar_title" />
+            app:title="@string/calendar_title"
+            app:titleTextAppearance="@style/TextAppearance.StudyBuddy.Title" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -24,64 +28,81 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="16dp"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="8dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.StudyBuddy.Card.Tonal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content">
 
-            <ImageButton
-                android:id="@+id/button_prev_month"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/prev_month"
-                android:src="@drawable/ic_chevron_left" />
+                android:orientation="vertical"
+                android:padding="12dp">
 
-            <TextView
-                android:id="@+id/text_view_month_title"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                tools:text="Agosto 2026" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingBottom="8dp">
 
-            <ImageButton
-                android:id="@+id/button_next_month"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/next_month"
-                android:src="@drawable/ic_chevron_right" />
-        </LinearLayout>
+                    <ImageButton
+                        android:id="@+id/button_prev_month"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="@color/icon_bg_primary"
+                        android:contentDescription="@string/prev_month"
+                        android:src="@drawable/ic_chevron_left"
+                        app:tint="?attr/colorPrimary" />
 
-        <com.example.studybuddy.view.MonthCalendarView
-            android:id="@+id/month_calendar"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
+                    <TextView
+                        android:id="@+id/text_view_month_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.StudyBuddy.Title"
+                        tools:text="Agosto 2026" />
+
+                    <ImageButton
+                        android:id="@+id/button_next_month"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="@color/icon_bg_primary"
+                        android:contentDescription="@string/next_month"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="?attr/colorPrimary" />
+                </LinearLayout>
+
+                <com.example.studybuddy.view.MonthCalendarView
+                    android:id="@+id/month_calendar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:id="@+id/text_view_selected_day"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="16sp"
-            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:textAppearance="@style/TextAppearance.StudyBuddy.Section"
             tools:text="Sábado, 16 Ago 2026" />
 
         <TextView
             android:id="@+id/text_view_empty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/no_tasks_day"
-            android:textSize="14sp"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="@string/calendar_empty_friendly"
+            android:textAppearance="@style/TextAppearance.StudyBuddy.Caption"
             android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView

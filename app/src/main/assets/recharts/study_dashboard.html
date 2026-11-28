@@ -6,56 +6,56 @@
   <title>Study Hours Trends</title>
   <style>
     :root {
-      --text-primary: #0F172A;
-      --text-secondary: #64748B;
-      --border-color: #E2E8F0;
+      --text-primary: #1C1433;
+      --text-secondary: #5B5270;
+      --border-color: #D8CFE8;
       --card-bg: rgba(255, 255, 255, 0.85);
-      --btn-active-bg: #4F46E5;
+      --btn-active-bg: #7C3AED;
       --btn-active-text: #FFFFFF;
-      --btn-inactive-bg: #F1F5F9;
-      --btn-inactive-text: #475569;
-      --grid-stroke: #E2E8F0;
+      --btn-inactive-bg: #F2EDFA;
+      --btn-inactive-text: #5B5270;
+      --grid-stroke: #EDE4FF;
       --tooltip-bg: #FFFFFF;
-      --tooltip-border: #CBD5E1;
+      --tooltip-border: #D8CFE8;
       --tooltip-shadow: rgba(0, 0, 0, 0.1);
-      --accent: #4F46E5;
-      --accent-secondary: #0EA5E9;
+      --accent: #7C3AED;
+      --accent-secondary: #F43F5E;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --text-primary: #F8FAFC;
-        --text-secondary: #94A3B8;
-        --border-color: #334155;
-        --card-bg: rgba(30, 41, 59, 0.85);
-        --btn-active-bg: #6366F1;
-        --btn-active-text: #FFFFFF;
-        --btn-inactive-bg: #334155;
-        --btn-inactive-text: #CBD5E1;
-        --grid-stroke: #334155;
-        --tooltip-bg: #1E293B;
-        --tooltip-border: #475569;
+        --text-primary: #F3EEFF;
+        --text-secondary: #CFC6E4;
+        --border-color: #4A4066;
+        --card-bg: rgba(30, 23, 51, 0.85);
+        --btn-active-bg: #B794FF;
+        --btn-active-text: #2A0770;
+        --btn-inactive-bg: #2B2345;
+        --btn-inactive-text: #CFC6E4;
+        --grid-stroke: #2B2345;
+        --tooltip-bg: #1E1733;
+        --tooltip-border: #4A4066;
         --tooltip-shadow: rgba(0, 0, 0, 0.35);
-        --accent: #818CF8;
-        --accent-secondary: #38BDF8;
+        --accent: #B794FF;
+        --accent-secondary: #FB7185;
       }
     }
 
     body.dark-mode {
-      --text-primary: #F8FAFC;
-      --text-secondary: #94A3B8;
-      --border-color: #334155;
-      --card-bg: rgba(30, 41, 59, 0.85);
-      --btn-active-bg: #6366F1;
-      --btn-active-text: #FFFFFF;
-      --btn-inactive-bg: #334155;
-      --btn-inactive-text: #CBD5E1;
-      --grid-stroke: #334155;
-      --tooltip-bg: #1E293B;
-      --tooltip-border: #475569;
+      --text-primary: #F3EEFF;
+      --text-secondary: #CFC6E4;
+      --border-color: #4A4066;
+      --card-bg: rgba(30, 23, 51, 0.85);
+      --btn-active-bg: #B794FF;
+      --btn-active-text: #2A0770;
+      --btn-inactive-bg: #2B2345;
+      --btn-inactive-text: #CFC6E4;
+      --grid-stroke: #2B2345;
+      --tooltip-bg: #1E1733;
+      --tooltip-border: #4A4066;
       --tooltip-shadow: rgba(0, 0, 0, 0.35);
-      --accent: #818CF8;
-      --accent-secondary: #38BDF8;
+      --accent: #B794FF;
+      --accent-secondary: #FB7185;
     }
 
     * {
@@ -281,9 +281,9 @@
         const avgHours = currentData.length > 0 ? (totalHours / currentData.length).toFixed(1) : 0;
         const maxItem = currentData.reduce((max, d) => (d.hours > (max ? max.hours : 0) ? d : max), null);
 
-        const strokeColor = isDark ? "#818CF8" : "#4F46E5";
-        const gridColor = isDark ? "#334155" : "#E2E8F0";
-        const textColor = isDark ? "#94A3B8" : "#64748B";
+        const strokeColor = isDark ? "#B794FF" : "#7C3AED";
+        const gridColor = isDark ? "#2B2345" : "#EDE4FF";
+        const textColor = isDark ? "#CFC6E4" : "#5B5270";
 
         if (!window.Recharts || !AreaChart) {
           // Polished SVG fallback matching the exact Recharts styling

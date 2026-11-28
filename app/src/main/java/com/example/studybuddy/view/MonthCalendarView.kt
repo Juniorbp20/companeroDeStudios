@@ -7,6 +7,8 @@ import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import com.example.studybuddy.util.DateUtils
+import com.google.android.material.color.MaterialColors
 import com.example.studybuddy.R
 import java.util.Calendar
 
@@ -20,36 +22,43 @@ class MonthCalendarView @JvmOverloads constructor(
         private set
 
     private val dayBackground: Set<Long> = emptySet()
+    private fun themeColor(attr: Int): Int = MaterialColors.getColor(this, attr)
+
+    private val textSizePx = 14 * resources.displayMetrics.density
     private val dayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF1D1B20.toInt()
-        textSize = 14 * resources.displayMetrics.density
+        textSize = textSizePx
         textAlign = Paint.Align.CENTER
+        typeface = Typeface.DEFAULT_BOLD
     }
     private val mutedDayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFB0AEB7.toInt()
-        textSize = 14 * resources.displayMetrics.density
+        textSize = textSizePx
         textAlign = Paint.Align.CENTER
     }
     private val todayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFFFFFFF.toInt()
-        textSize = 14 * resources.displayMetrics.density
+        textSize = textSizePx
         textAlign = Paint.Align.CENTER
         typeface = Typeface.DEFAULT_BOLD
     }
-    private val todayBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF6750A4.toInt()
-    }
-    private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF6750A4.toInt()
-    }
-    private val dotTodayPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFFFFFFF.toInt()
-    }
+    private val todayBgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val selectedBgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val dotTodayPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val headerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF757575.toInt()
         textSize = 12 * resources.displayMetrics.density
         textAlign = Paint.Align.CENTER
         typeface = Typeface.DEFAULT_BOLD
+    }
+
+    /** Colores desde el tema, para que el calendario se vea bien en claro y en oscuro. */
+    private fun applyThemeColors() {
+        dayPaint.color = themeColor(com.google.android.material.R.attr.colorOnSurface)
+        mutedDayPaint.color = themeColor(com.google.android.material.R.attr.colorOnSurfaceVariant)
+        headerPaint.color = themeColor(androidx.appcompat.R.attr.colorPrimary)
+        todayPaint.color = themeColor(com.google.android.material.R.attr.colorOnPrimary)
+        todayBgPaint.color = themeColor(androidx.appcompat.R.attr.colorPrimary)
+        selectedBgPaint.color = themeColor(com.google.android.material.R.attr.colorPrimaryContainer)
+        dotPaint.color = themeColor(com.google.android.material.R.attr.colorSecondary)
+        dotTodayPaint.color = themeColor(com.google.android.material.R.attr.colorOnPrimary)
     }
 
     var selectedDay: Calendar? = null
@@ -59,6 +68,7 @@ class MonthCalendarView @JvmOverloads constructor(
     private var dayBackgrounds: Set<Long> = emptySet()
 
     init {
+        applyThemeColors()
         val firstDay = Calendar.getInstance()
         firstDay.set(Calendar.DAY_OF_MONTH, 1)
         month = firstDay
@@ -112,7 +122,8 @@ class MonthCalendarView @JvmOverloads constructor(
                 timeInMillis = firstDayOfMonth.timeInMillis
                 set(Calendar.DAY_OF_MONTH, day)
             }
-            val dayKey = dayCal.timeInMillis / 86400000L
+            // Misma clave que CalendarActivity: medianoche local del día.
+            val dayKey = DateUtils.startOfDay(dayCal.timeInMillis) / 86400000L
             val hasTasks = dayKey in dayBackgrounds
             val isToday = isCurrentMonth && day == today.get(Calendar.DAY_OF_MONTH)
             val isSelected = selectedDay?.let {
@@ -124,9 +135,7 @@ class MonthCalendarView @JvmOverloads constructor(
             if (isToday) {
                 canvas.drawCircle(cx, cy, cellWidth * 0.32f, todayBgPaint)
             } else if (isSelected) {
-                canvas.drawCircle(cx, cy, cellWidth * 0.32f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    color = 0xFFEADDFF.toInt()
-                })
+                canvas.drawCircle(cx, cy, cellWidth * 0.32f, selectedBgPaint)
             }
 
             val paint = when {
@@ -137,7 +146,8 @@ class MonthCalendarView @JvmOverloads constructor(
             canvas.drawText(day.toString(), cx, cy + 5f, paint)
 
             if (hasTasks) {
-                canvas.drawCircle(cx, cy + cellHeight * 0.32f, 3f, if (isToday) dotTodayPaint else dotPaint)
+                val dotRadius = 2.5f * resources.displayMetrics.density
+                canvas.drawCircle(cx, cy + cellHeight * 0.30f, dotRadius, if (isToday) dotTodayPaint else dotPaint)
             }
         }
     }
