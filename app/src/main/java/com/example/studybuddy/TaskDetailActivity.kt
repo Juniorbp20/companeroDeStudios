@@ -124,6 +124,7 @@ class TaskDetailActivity : AppCompatActivity() {
             category?.icon?.categoryIconRes() ?: R.drawable.ic_cat_star
         )
         binding.imageCategory.setColorFilter(color)
+        binding.viewCategoryBand.setBackgroundColor(color)
     }
 
     private fun addSubTask() {

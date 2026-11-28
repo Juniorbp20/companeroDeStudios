@@ -76,10 +76,16 @@ class AddTaskActivity : AppCompatActivity() {
             chip.chipStrokeWidth = density * 1.5f
         }
 
-        styleBuiltInChip(binding.chipCategoryGeneral, R.drawable.ic_cat_star, 0xFF607D8B.toInt())
-        styleBuiltInChip(binding.chipCategoryStudy, R.drawable.ic_cat_book, 0xFF3F51B5.toInt())
-        styleBuiltInChip(binding.chipCategoryWork, R.drawable.ic_cat_briefcase, 0xFFF57C00.toInt())
-        styleBuiltInChip(binding.chipCategoryPersonal, R.drawable.ic_cat_home, 0xFF00897B.toInt())
+        // Colores de las categorías por defecto: los de la base de datos si ya cargaron,
+        // si no, los definidos en CategoryEntity (paleta de la app).
+        fun styleDefaultChips(colors: Map<Int, Int>) {
+            styleBuiltInChip(binding.chipCategoryGeneral, R.drawable.ic_cat_star, colors.getValue(CategoryEntity.ID_GENERAL))
+            styleBuiltInChip(binding.chipCategoryStudy, R.drawable.ic_cat_book, colors.getValue(CategoryEntity.ID_STUDY))
+            styleBuiltInChip(binding.chipCategoryWork, R.drawable.ic_cat_briefcase, colors.getValue(CategoryEntity.ID_WORK))
+            styleBuiltInChip(binding.chipCategoryPersonal, R.drawable.ic_cat_home, colors.getValue(CategoryEntity.ID_PERSONAL))
+        }
+        val defaultColors = CategoryEntity.defaultCategories().associate { it.id to it.color }
+        styleDefaultChips(defaultColors)
 
         binding.chipCategoryGeneral.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) selectedCategory = CategoryEntity.ID_GENERAL
@@ -95,6 +101,7 @@ class AddTaskActivity : AppCompatActivity() {
         }
         binding.chipCategoryNew.setOnClickListener { showCreateCategoryDialog() }
         taskViewModel.categories.observe(this) { categories ->
+            styleDefaultChips(defaultColors + categories.filter { it.isDefault }.associate { it.id to it.color })
             renderCategoryChips(categories)
         }
     }
@@ -156,7 +163,9 @@ class AddTaskActivity : AppCompatActivity() {
                 text = " "
                 chipIcon = ContextCompat.getDrawable(this@AddTaskActivity, iconRes)
                 chipIconTint = ColorStateList.valueOf(
-                    android.graphics.Color.parseColor("#616161")
+                    com.google.android.material.color.MaterialColors.getColor(
+                        binding.root, com.google.android.material.R.attr.colorOnSurfaceVariant
+                    )
                 )
                 isCheckable = true
                 isChecked = index == 0

@@ -177,16 +177,36 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
-        /** Garantiza las 4 categorías por defecto de forma idempotente al abrir la base de datos. */
+        /**
+         * Garantiza las 4 categorías por defecto de forma idempotente al abrir la base de datos
+         * y migra sus colores antiguos a la paleta actual, solo si el usuario no los cambió.
+         */
         private object SeedDefaultCategories : RoomDatabase.Callback() {
+
+            /** Color antiguo guardado con y sin signo (según cómo se insertó), para migrarlo. */
+            private class Default(
+                val id: Int, val name: String, val icon: String,
+                val color: Int, val oldSigned: Int, val oldUnsigned: Long
+            )
+
+            private val DEFAULTS = listOf(
+                Default(1, "general", "ic_cat_star", CategoryEntity.COLOR_GENERAL, -10453621, 4284513675L),
+                Default(2, "study", "ic_cat_book", CategoryEntity.COLOR_STUDY, -12627531, 4282339765L),
+                Default(3, "work", "ic_cat_briefcase", CategoryEntity.COLOR_WORK, -689152, 4294278144L),
+                Default(4, "personal", "ic_cat_home", CategoryEntity.COLOR_PERSONAL, -16742021, 4278225275L)
+            )
+
             override fun onOpen(db: SupportSQLiteDatabase) {
-                db.execSQL(
-                    "INSERT OR IGNORE INTO categories (id, name, icon, color) VALUES " +
-                        "(1, 'general', 'ic_cat_star', 0xFF607D8B), " +
-                        "(2, 'study', 'ic_cat_book', 0xFF3F51B5), " +
-                        "(3, 'work', 'ic_cat_briefcase', 0xFFF57C00), " +
-                        "(4, 'personal', 'ic_cat_home', 0xFF00897B)"
-                )
+                DEFAULTS.forEach { d ->
+                    db.execSQL(
+                        "INSERT OR IGNORE INTO categories (id, name, icon, color) VALUES (?, ?, ?, ?)",
+                        arrayOf<Any>(d.id, d.name, d.icon, d.color)
+                    )
+                    db.execSQL(
+                        "UPDATE categories SET color = ? WHERE id = ? AND color IN (?, ?)",
+                        arrayOf<Any>(d.color, d.id, d.oldSigned, d.oldUnsigned)
+                    )
+                }
             }
         }
 

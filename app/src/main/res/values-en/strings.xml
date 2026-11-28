@@ -409,4 +409,12 @@
     <string name="note_pin">Pin / unpin</string>
     <string name="item_delete_confirm">Delete this item?</string>
     <string name="item_options">Options</string>
+
+    <!-- Task form -->
+    <string name="add_section_what">✏️ What do you need to do?</string>
+    <string name="add_section_when">🗓️ When?</string>
+    <string name="add_section_organize">🏷️ Organize</string>
+    <string name="add_priority_low">🟢 Low</string>
+    <string name="add_priority_medium">🟡 Medium</string>
+    <string name="add_priority_high">🔴 High</string>
 </resources>
