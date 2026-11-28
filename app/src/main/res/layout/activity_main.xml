@@ -88,7 +88,7 @@
 
                     <Button
                         android:id="@+id/button_hero_pomodoro"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.StudyBuddy.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:backgroundTint="#FFFFFF"
@@ -108,7 +108,7 @@
             <!-- Search Input with modern rounded outline -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/text_input_layout_search"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                style="@style/Widget.StudyBuddy.TextInputLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
@@ -150,7 +150,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_category_all"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
@@ -177,7 +177,7 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_priority_all"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
@@ -185,21 +185,21 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_priority_high"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/filter_high" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_priority_medium"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/filter_medium" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_priority_low"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/filter_low" />
@@ -283,7 +283,7 @@
 
             <Button
                 android:id="@+id/button_empty_add"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/Widget.StudyBuddy.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"

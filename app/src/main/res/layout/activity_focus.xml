@@ -120,28 +120,28 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_classic"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_preset_classic" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_deep"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_preset_deep" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_sprint"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_preset_sprint" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_custom"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_preset_custom" />
@@ -173,28 +173,28 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_ambient_none"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_ambient_none" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_ambient_rain"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_ambient_rain" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_ambient_white"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_ambient_white" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_ambient_brown"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_ambient_brown" />

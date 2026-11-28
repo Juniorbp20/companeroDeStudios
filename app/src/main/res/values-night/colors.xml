@@ -30,4 +30,19 @@
     <color name="game_success_container">#0B3B2E</color>
     <color name="game_info_container">#0B3049</color>
     <color name="game_locked">#5E5578</color>
+
+    <color name="status_overdue">#FB7185</color>
+    <color name="status_overdue_container">#4C1424</color>
+
+    <color name="chart_bar">#B794FF</color>
+    <color name="chart_bar_today">#FB7185</color>
+    <color name="chart_bar_empty">#2B2345</color>
+    <color name="chart_label">#CFC6E4</color>
+    <color name="chart_value">#F3EEFF</color>
+
+    <color name="icon_bg_primary">#3A2466</color>
+    <color name="icon_bg_secondary">#4C1424</color>
+    <color name="icon_bg_tertiary">#4A3108</color>
+    <color name="icon_bg_success">#0B3B2E</color>
+    <color name="icon_bg_info">#0B3049</color>
 </resources>

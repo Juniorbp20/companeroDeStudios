@@ -52,4 +52,24 @@
     <color name="priority_high">#F43F5E</color>
     <color name="priority_medium">#F59E0B</color>
     <color name="priority_low">#10B981</color>
+
+    <!-- Estados semánticos -->
+    <color name="status_overdue">#E11D48</color>
+    <color name="status_overdue_container">#FFE1E7</color>
+    <color name="status_success">#10B981</color>
+    <color name="status_warning">#F59E0B</color>
+
+    <!-- Gráficos -->
+    <color name="chart_bar">#7C3AED</color>
+    <color name="chart_bar_today">#F43F5E</color>
+    <color name="chart_bar_empty">#EDE4FF</color>
+    <color name="chart_label">#5B5270</color>
+    <color name="chart_value">#1C1433</color>
+
+    <!-- Iconos en círculo (fondos suaves) -->
+    <color name="icon_bg_primary">#EDE4FF</color>
+    <color name="icon_bg_secondary">#FFE1E7</color>
+    <color name="icon_bg_tertiary">#FFF1C7</color>
+    <color name="icon_bg_success">#D1FAE5</color>
+    <color name="icon_bg_info">#E0F2FE</color>
 </resources>

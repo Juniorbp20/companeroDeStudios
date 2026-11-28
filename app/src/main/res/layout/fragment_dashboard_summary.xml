@@ -132,7 +132,7 @@
 
                     <Button
                         android:id="@+id/btn_goal_start_study"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.StudyBuddy.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/dashboard_quick_start_btn"
@@ -530,7 +530,7 @@
 
                     <Button
                         android:id="@+id/btn_quick_start_pomodoro"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.StudyBuddy.Button.Tonal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:backgroundTint="#FFFFFF"
@@ -618,7 +618,7 @@
 
             <Button
                 android:id="@+id/btn_create_upcoming_task"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/Widget.StudyBuddy.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
