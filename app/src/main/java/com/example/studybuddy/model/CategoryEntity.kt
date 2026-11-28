@@ -48,14 +48,6 @@ data class CategoryEntity(
             0xFFEC4899.toInt(),
             0xFF14B8A6.toInt(),
             0xFF6366F1.toInt()
-        ),
-            0xFFC62828.toInt(),
-            0xFF3949AB.toInt(),
-            0xFF6D4C41.toInt(),
-            0xFF0097A7.toInt(),
-            0xFFE91E63.toInt(),
-            0xFF5E35B1.toInt(),
-            0xFF1E88E5.toInt()
         )
 
         val ICON_KEYS = listOf(
