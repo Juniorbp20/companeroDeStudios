@@ -25,7 +25,12 @@ data class CategoryEntity(
 
     companion object {
         const val DEFAULT_ICON = "ic_cat_star"
-        const val DEFAULT_COLOR = 0xFF607D8B.toInt()
+        // Paleta de la app para las categorías por defecto (coincide con colors.xml).
+        const val COLOR_GENERAL = 0xFF8B5CF6.toInt()
+        const val COLOR_STUDY = 0xFF6366F1.toInt()
+        const val COLOR_WORK = 0xFFF97316.toInt()
+        const val COLOR_PERSONAL = 0xFF14B8A6.toInt()
+        const val DEFAULT_COLOR = COLOR_GENERAL
 
         const val ID_GENERAL = 1
         const val ID_STUDY = 2
@@ -35,14 +40,14 @@ data class CategoryEntity(
         val DEFAULT_KEYS = listOf("general", "study", "work", "personal")
 
         val CUSTOM_COLORS = listOf(
-            0xFF7B1FA2.toInt(),
-            0xFFC62828.toInt(),
-            0xFF3949AB.toInt(),
-            0xFF6D4C41.toInt(),
-            0xFF0097A7.toInt(),
-            0xFFE91E63.toInt(),
-            0xFF5E35B1.toInt(),
-            0xFF1E88E5.toInt()
+            0xFF7C3AED.toInt(),
+            0xFFF43F5E.toInt(),
+            0xFFF59E0B.toInt(),
+            0xFF10B981.toInt(),
+            0xFF0EA5E9.toInt(),
+            0xFFEC4899.toInt(),
+            0xFF14B8A6.toInt(),
+            0xFF6366F1.toInt()
         )
 
         val ICON_KEYS = listOf(
@@ -57,10 +62,10 @@ data class CategoryEntity(
         )
 
         fun defaultCategories(): List<CategoryEntity> = listOf(
-            CategoryEntity(id = ID_GENERAL, name = "general", icon = "ic_cat_star", color = 0xFF607D8B.toInt()),
-            CategoryEntity(id = ID_STUDY, name = "study", icon = "ic_cat_book", color = 0xFF3F51B5.toInt()),
-            CategoryEntity(id = ID_WORK, name = "work", icon = "ic_cat_briefcase", color = 0xFFF57C00.toInt()),
-            CategoryEntity(id = ID_PERSONAL, name = "personal", icon = "ic_cat_home", color = 0xFF00897B.toInt())
+            CategoryEntity(id = ID_GENERAL, name = "general", icon = "ic_cat_star", color = COLOR_GENERAL),
+            CategoryEntity(id = ID_STUDY, name = "study", icon = "ic_cat_book", color = COLOR_STUDY),
+            CategoryEntity(id = ID_WORK, name = "work", icon = "ic_cat_briefcase", color = COLOR_WORK),
+            CategoryEntity(id = ID_PERSONAL, name = "personal", icon = "ic_cat_home", color = COLOR_PERSONAL)
         )
     }
 }

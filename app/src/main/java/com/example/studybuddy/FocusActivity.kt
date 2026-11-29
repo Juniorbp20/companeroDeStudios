@@ -189,6 +189,8 @@ class FocusActivity : AppCompatActivity() {
                 onTimerFinished(fromBackground = true)
             } else {
                 remainingMillis = diff
+                binding.buttonToggle.text = getString(R.string.focus_pause)
+                binding.buttonToggle.setIconResource(R.drawable.ic_pause)
                 startInternalCountDown(diff)
             }
         } else {
@@ -343,6 +345,7 @@ class FocusActivity : AppCompatActivity() {
         )
 
         binding.buttonToggle.text = getString(R.string.focus_pause)
+        binding.buttonToggle.setIconResource(R.drawable.ic_pause)
         startInternalCountDown(remainingMillis)
     }
 
@@ -368,6 +371,7 @@ class FocusActivity : AppCompatActivity() {
         notificationHelper.cancelFocusOngoingNotification()
         timer?.cancel()
         binding.buttonToggle.text = getString(R.string.focus_resume)
+        binding.buttonToggle.setIconResource(R.drawable.ic_play_arrow)
         savePreferences()
     }
 
@@ -375,6 +379,7 @@ class FocusActivity : AppCompatActivity() {
         pauseTimer()
         remainingMillis = currentDurationMillis()
         binding.buttonToggle.text = getString(R.string.focus_start)
+        binding.buttonToggle.setIconResource(R.drawable.ic_play_arrow)
         savePreferences()
         updateTimerDisplay()
     }
@@ -440,6 +445,7 @@ class FocusActivity : AppCompatActivity() {
         targetEndTimeMillis = 0L
         remainingMillis = currentDurationMillis()
         binding.buttonToggle.text = getString(R.string.focus_start)
+        binding.buttonToggle.setIconResource(R.drawable.ic_play_arrow)
         savePreferences()
 
         updateModeDisplay()
@@ -463,12 +469,18 @@ class FocusActivity : AppCompatActivity() {
         val colorTertiary = com.google.android.material.color.MaterialColors.getColor(
             binding.root, com.google.android.material.R.attr.colorTertiary
         )
+        // Descanso corto en verde y largo en ámbar; el carril del anillo, en el tono suave del modo.
+        val colorBreak = ContextCompat.getColor(this, R.color.status_success)
+        val trackFocus = ContextCompat.getColor(this, R.color.icon_bg_primary)
+        val trackShort = ContextCompat.getColor(this, R.color.icon_bg_success)
+        val trackLong = ContextCompat.getColor(this, R.color.icon_bg_tertiary)
 
         when (currentMode) {
             FocusAlarmReceiver.MODE_FOCUS -> {
                 binding.textMode.text = getString(R.string.focus_mode)
                 binding.textMode.setTextColor(colorPrimary)
                 binding.progressTimer.setIndicatorColor(colorPrimary)
+                binding.progressTimer.trackColor = trackFocus
                 val sessionNum = (completedCycles % cyclesBeforeLongBreak) + 1
                 binding.textCycle.text = getString(
                     R.string.focus_cycle_indicator,
@@ -478,14 +490,16 @@ class FocusActivity : AppCompatActivity() {
             }
             FocusAlarmReceiver.MODE_SHORT_BREAK -> {
                 binding.textMode.text = getString(R.string.break_short_mode)
-                binding.textMode.setTextColor(colorTertiary)
-                binding.progressTimer.setIndicatorColor(colorTertiary)
+                binding.textMode.setTextColor(colorBreak)
+                binding.progressTimer.setIndicatorColor(colorBreak)
+                binding.progressTimer.trackColor = trackShort
                 binding.textCycle.text = getString(R.string.focus_short_break_label)
             }
             FocusAlarmReceiver.MODE_LONG_BREAK -> {
                 binding.textMode.text = getString(R.string.break_long_mode)
                 binding.textMode.setTextColor(colorTertiary)
                 binding.progressTimer.setIndicatorColor(colorTertiary)
+                binding.progressTimer.trackColor = trackLong
                 binding.textCycle.text = getString(R.string.focus_long_break_label)
             }
         }

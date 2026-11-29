@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.studybuddy.databinding.ActivityStatisticsBinding
+import com.example.studybuddy.game.GameHeroBinder
+import com.example.studybuddy.game.GamificationStore
 import com.example.studybuddy.model.DayCount
 import com.example.studybuddy.ui.TaskViewModel
 import com.example.studybuddy.util.DateUtils
@@ -24,6 +26,9 @@ class StatisticsActivity : AppCompatActivity() {
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        binding.gameHero.root.setOnClickListener {
+            startActivity(android.content.Intent(this, AchievementsActivity::class.java))
+        }
 
         taskViewModel = ViewModelProvider(this)[TaskViewModel::class.java]
 
@@ -73,6 +78,11 @@ class StatisticsActivity : AppCompatActivity() {
             BarChartView.BarData(label, count)
         }
         binding.barChart.setData(data)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        GameHeroBinder.bind(binding.gameHero, GamificationStore.getStats(this), showCta = true)
     }
 
     override fun onSupportNavigateUp(): Boolean {

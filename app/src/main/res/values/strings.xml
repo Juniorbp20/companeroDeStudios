@@ -409,4 +409,14 @@
     <string name="note_pin">Fijar / desfijar</string>
     <string name="item_delete_confirm">¿Eliminar este elemento?</string>
     <string name="item_options">Opciones</string>
+
+    <!-- Formulario de tarea -->
+    <string name="add_section_what">✏️ ¿Qué tienes que hacer?</string>
+    <string name="add_section_when">🗓️ ¿Cuándo?</string>
+    <string name="add_section_organize">🏷️ Organizar</string>
+    <string name="add_priority_low">🟢 Baja</string>
+    <string name="add_priority_medium">🟡 Media</string>
+    <string name="add_priority_high">🔴 Alta</string>
+    <string name="chart_subtitle">Tareas completadas en los últimos 7 días · hoy en coral</string>
+    <string name="calendar_empty_friendly">🌤️ Día libre: no tienes tareas para esta fecha</string>
 </resources>

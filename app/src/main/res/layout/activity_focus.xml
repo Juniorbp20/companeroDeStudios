@@ -120,28 +120,28 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_classic"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_preset_classic" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_deep"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_preset_deep" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_sprint"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_preset_sprint" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_custom"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_preset_custom" />
@@ -173,28 +173,28 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_ambient_none"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_ambient_none" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_ambient_rain"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_ambient_rain" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_ambient_white"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_ambient_white" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chip_ambient_brown"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.StudyBuddy.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/focus_ambient_brown" />
@@ -207,8 +207,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/focus_mode"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.StudyBuddy.Title" />
 
             <!-- Cycle & Step indicator -->
             <TextView
@@ -216,8 +215,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textSize="14sp"
-                android:textColor="?android:attr/textColorSecondary"
+                android:textAppearance="@style/TextAppearance.StudyBuddy.Caption"
                 tools:text="Sesión 1 de 4" />
 
             <!-- Progress & Timer display -->
@@ -233,7 +231,8 @@
                     android:layout_gravity="center"
                     android:max="1000"
                     app:indicatorSize="260dp"
-                    app:trackThickness="14dp"
+                    app:trackColor="@color/icon_bg_primary"
+                    app:trackThickness="16dp"
                     app:trackCornerRadius="8dp" />
 
                 <LinearLayout
@@ -249,9 +248,10 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
+                        android:fontFamily="sans-serif-black"
                         android:text="25:00"
-                        android:textSize="58sp"
-                        android:textStyle="bold" />
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="64sp" />
 
                     <TextView
                         android:id="@+id/text_time_hint"
@@ -259,21 +259,25 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="@string/focus_time_hint"
-                        android:textSize="12sp"
-                        android:textColor="?android:attr/textColorSecondary" />
+                        android:textAppearance="@style/TextAppearance.StudyBuddy.Caption" />
 
                 </LinearLayout>
 
             </FrameLayout>
 
             <!-- Main Toggle Button -->
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/button_toggle"
-                android:layout_width="200dp"
-                android:layout_height="52dp"
+                android:layout_width="220dp"
+                android:layout_height="64dp"
                 android:layout_marginTop="32dp"
                 android:text="@string/focus_start"
-                android:textSize="16sp" />
+                android:textSize="18sp"
+                app:cornerRadius="32dp"
+                app:elevation="4dp"
+                app:icon="@drawable/ic_play_arrow"
+                app:iconGravity="textStart"
+                app:iconSize="26dp" />
 
             <!-- Action buttons: Reset & Skip -->
             <LinearLayout
@@ -283,17 +287,18 @@
                 android:gravity="center"
                 android:orientation="horizontal">
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_reset"
-                    style="?attr/materialButtonOutlinedStyle"
+                    style="@style/Widget.StudyBuddy.Button.Tonal"
+                    app:icon="@drawable/ic_hourglass"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:text="@string/focus_reset" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_skip"
-                    style="?attr/materialButtonOutlinedStyle"
+                    style="@style/Widget.StudyBuddy.Button.Tonal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
@@ -314,8 +319,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="16dp"
-                android:textSize="14sp"
-                android:textColor="?android:attr/textColorSecondary"
+                android:background="@drawable/bg_section_header"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="6dp"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:textStyle="bold"
                 tools:text="Sesiones hoy: 2 · Total: 10" />
 
         </LinearLayout>

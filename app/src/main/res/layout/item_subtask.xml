@@ -18,7 +18,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_weight="1"
-        android:textSize="15sp" />
+        android:textAppearance="@style/TextAppearance.StudyBuddy.Body" />
 
     <ImageButton
         android:id="@+id/button_delete_subtask"
@@ -27,6 +27,7 @@
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/action_delete_task"
         android:padding="8dp"
-        android:src="@drawable/ic_delete" />
+        android:src="@drawable/ic_delete"
+        app:tint="?attr/colorOnSurfaceVariant" />
 
 </LinearLayout>
