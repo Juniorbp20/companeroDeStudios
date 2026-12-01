@@ -20,7 +20,7 @@ object UpdateChecker {
     private const val GITHUB_API_LATEST =
         "https://api.github.com/repos/$GITHUB_REPO/releases/latest"
 
-    private val VERSION_TAG_REGEX = Regex("""^v?(\d+)""")
+    private val VERSION_TAG_REGEX = Regex("""^[vV]?(\d+)""")
 
     /**
      * Extrae el versionCode del tag de la release. Convención: el tag es `v<versionCode>`

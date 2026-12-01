@@ -50,6 +50,7 @@ class LocalDayGroupingTest {
     fun parsesReleaseTags() {
         assertEquals(8, UpdateChecker.parseVersionCode("v8"))
         assertEquals(8, UpdateChecker.parseVersionCode("v8.0"))
+        assertEquals(1, UpdateChecker.parseVersionCode("V1"))
         assertEquals(12, UpdateChecker.parseVersionCode("12.1.3"))
         assertNull(UpdateChecker.parseVersionCode("release-final"))
     }
