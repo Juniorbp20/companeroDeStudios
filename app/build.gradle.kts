@@ -66,7 +66,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
-        viewBinding = true
         buildConfig = true
         compose = true
     }
@@ -89,9 +88,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.appcompat)
     implementation(libs.material)
-    implementation(libs.recyclerview)
-    implementation(libs.constraintlayout)
-    implementation(libs.swiperefreshlayout)
     implementation(libs.splashscreen)
     implementation(libs.coroutines.android)
     implementation(libs.work.runtime)

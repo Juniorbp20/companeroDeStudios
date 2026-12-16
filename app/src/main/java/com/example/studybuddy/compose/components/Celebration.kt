@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -58,7 +59,7 @@ import com.example.studybuddy.game.GamificationStore
  */
 @Composable
 fun CelebrationHost(snackbar: SnackbarHostState) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val haptics = rememberHaptics()
     var current by remember { mutableStateOf<GameEvent?>(null) }
@@ -72,7 +73,7 @@ fun CelebrationHost(snackbar: SnackbarHostState) {
                 if (event.isEmpty) return@collect
                 if (event.unlocked.isEmpty() && event.newLevel == null) {
                     haptics.tick()
-                    snackbar.showSnackbar("✨ " + context.getString(R.string.game_xp_gained, event.xpGained), duration = SnackbarDuration.Short)
+                    snackbar.showSnackbar("✨ " + resources.getString(R.string.game_xp_gained, event.xpGained), duration = SnackbarDuration.Short)
                 } else {
                     haptics.celebrate()
                     confetti++

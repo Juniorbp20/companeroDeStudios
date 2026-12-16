@@ -75,42 +75,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".AddTaskActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
-        <activity
-            android:name=".StatisticsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
-        <activity
-            android:name=".CalendarActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
-        <activity
-            android:name=".FocusActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
-        <activity
-            android:name=".SubjectsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
-        <activity
-            android:name=".SubjectDetailActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
-        <activity
-            android:name=".AgendaActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
-        <activity
-            android:name=".AchievementsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
-        <activity
-            android:name=".TaskDetailActivity"
-            android:exported="false"
-            android:theme="@style/Theme.StudyBuddy" />
     </application>
 
 </manifest>

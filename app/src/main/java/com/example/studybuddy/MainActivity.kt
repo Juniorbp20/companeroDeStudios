@@ -89,7 +89,7 @@ class MainActivity : AppCompatActivity() {
 
         alarmHelper = AlarmManagerHelper(this)
         taskViewModel = ViewModelProvider(this)[TaskViewModel::class.java]
-        pendingRoute = Routes.fromExternal(intent?.getStringExtra(EXTRA_ROUTE))
+        pendingRoute = routeFrom(intent)
 
         BackupHelper.maybeBackup(this)
         scheduleOverdueWorker()
@@ -125,9 +125,17 @@ class MainActivity : AppCompatActivity() {
         checkDailyGoalReminder()
     }
 
+    /** Ruta pedida por una notificación (EXTRA_ROUTE) o por una tarea del widget ("task_id"). */
+    private fun routeFrom(intent: Intent?): String? {
+        if (intent == null) return null
+        Routes.fromExternal(intent.getStringExtra(EXTRA_ROUTE))?.let { return it }
+        val taskId = intent.getIntExtra("task_id", -1)
+        return if (taskId > 0) Routes.taskDetail(taskId) else null
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        Routes.fromExternal(intent.getStringExtra(EXTRA_ROUTE))?.let { pendingRoute = it }
+        routeFrom(intent)?.let { pendingRoute = it }
     }
 
     override fun onResume() {
