@@ -145,11 +145,6 @@ class MainActivity : AppCompatActivity() {
             route == Routes.STATS -> Intent(this, StatisticsActivity::class.java)
             route == Routes.CALENDAR -> Intent(this, CalendarActivity::class.java)
             route == Routes.ACHIEVEMENTS -> Intent(this, AchievementsActivity::class.java)
-            route == Routes.TASK_NEW -> Intent(this, AddTaskActivity::class.java)
-            route.matches(Regex("task/\\d+/edit")) -> Intent(this, AddTaskActivity::class.java)
-                .putExtra(AddTaskActivity.EXTRA_TASK_ID, route.split("/")[1].toInt())
-            route.matches(Regex("task/\\d+")) -> Intent(this, TaskDetailActivity::class.java)
-                .putExtra(TaskDetailActivity.EXTRA_TASK_ID, route.split("/")[1].toInt())
             else -> null
         } ?: return false
         startActivity(intent)

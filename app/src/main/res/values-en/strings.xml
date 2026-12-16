@@ -432,4 +432,6 @@
     <string name="settings_goal_reminder">Goal reminder</string>
     <string name="settings_goal_reminder_desc">Notify me if I haven\'t reached my daily goal</string>
     <string name="settings_goal_option">%1$s h (%2$d min)</string>
+    <string name="detail_reminder_on">Reminder on</string>
+    <string name="detail_reminder_off">No reminder</string>
 </resources>

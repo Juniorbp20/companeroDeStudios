@@ -56,6 +56,10 @@ import com.example.studybuddy.compose.nav.Routes
 import com.example.studybuddy.compose.screens.HomeRoute
 import com.example.studybuddy.compose.screens.SettingsActions
 import com.example.studybuddy.compose.screens.SettingsScreen
+import com.example.studybuddy.compose.screens.TaskDetailRoute
+import com.example.studybuddy.compose.screens.TaskEditorScreen
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import com.example.studybuddy.compose.screens.TasksRoute
 import com.example.studybuddy.model.Task
 import com.example.studybuddy.ui.TaskViewModel
@@ -171,6 +175,25 @@ fun CompaneroApp(
                     onToggleTask = toggle,
                     onDeleteTask = delete,
                     contentPadding = barPadding
+                )
+            }
+            composable(Routes.TASK_NEW) {
+                TaskEditorScreen(vm = vm, taskId = null, onDone = { navController.popBackStack() })
+            }
+            composable(Routes.TASK_EDIT, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
+                TaskEditorScreen(vm = vm, taskId = e.arguments?.getInt("id"), onDone = { navController.popBackStack() })
+            }
+            composable(Routes.TASK_DETAIL, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
+                val id = e.arguments?.getInt("id") ?: return@composable
+                TaskDetailRoute(
+                    vm = vm,
+                    taskId = id,
+                    onBack = { navController.popBackStack() },
+                    onEdit = { go(Routes.taskEdit(id)) },
+                    onDelete = { task ->
+                        navController.popBackStack()
+                        delete(task)
+                    }
                 )
             }
             composable(Routes.SETTINGS) {

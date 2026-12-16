@@ -13,6 +13,8 @@ import com.example.studybuddy.compose.screens.SettingsActions
 import com.example.studybuddy.compose.screens.SettingsScreen
 import com.example.studybuddy.compose.screens.TaskFilterUi
 import com.example.studybuddy.compose.screens.TasksScreen
+import com.example.studybuddy.compose.screens.TaskDetailScreen
+import com.example.studybuddy.model.SubTask
 import com.example.studybuddy.game.GameStats
 import com.example.studybuddy.model.CategoryEntity
 import com.example.studybuddy.model.Priority
@@ -56,6 +58,17 @@ class ScreensScreenshotTest {
     @Test fun homeDark() = paparazzi.snapshot { Screen(true) { Home() } }
     @Test fun tasksLight() = paparazzi.snapshot { Screen(false) { Tasks() } }
     @Test fun tasksDark() = paparazzi.snapshot { Screen(true) { Tasks() } }
+    @Test fun detailLight() = paparazzi.snapshot {
+        Screen(false) {
+            TaskDetailScreen(
+                Samples.tasks[0].copy(description = "Mitosis, meiosis y ciclo celular", reminderEnabled = true),
+                Samples.categories[1],
+                listOf(SubTask(1, 1, "Resumen del tema", true), SubTask(2, 1, "Hacer esquema", false)),
+                50, {}, {}, {}, {}, {}, { _, _ -> }, {}
+            )
+        }
+    }
+
     @Test fun settingsLight() = paparazzi.snapshot {
         Screen(false) { SettingsScreen(SettingsActions({}, {}, {}, {}, {}, {}, {}), onBack = {}) }
     }

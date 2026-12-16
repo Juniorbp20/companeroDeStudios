@@ -432,4 +432,6 @@
     <string name="settings_goal_reminder">Recordatorio de la meta</string>
     <string name="settings_goal_reminder_desc">Aviso si aún no has cumplido tu meta diaria</string>
     <string name="settings_goal_option">%1$s h (%2$d min)</string>
+    <string name="detail_reminder_on">Recordatorio activado</string>
+    <string name="detail_reminder_off">Sin recordatorio</string>
 </resources>
