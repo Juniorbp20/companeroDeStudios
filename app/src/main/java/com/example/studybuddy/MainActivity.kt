@@ -139,11 +139,7 @@ class MainActivity : AppCompatActivity() {
     /** Pantallas aún no migradas a Compose: se abren como actividades. */
     private fun openLegacy(route: String): Boolean {
         val intent = when {
-            route == Routes.AGENDA -> Intent(this, AgendaActivity::class.java)
             route == Routes.SUBJECTS -> Intent(this, SubjectsActivity::class.java)
-            route == Routes.STATS -> Intent(this, StatisticsActivity::class.java)
-            route == Routes.CALENDAR -> Intent(this, CalendarActivity::class.java)
-            route == Routes.ACHIEVEMENTS -> Intent(this, AchievementsActivity::class.java)
             else -> null
         } ?: return false
         startActivity(intent)

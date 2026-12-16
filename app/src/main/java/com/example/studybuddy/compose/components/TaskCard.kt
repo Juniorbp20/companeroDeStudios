@@ -140,6 +140,7 @@ fun SwipeableRow(
     onStartToEnd: (() -> Unit)?,
     onEndToStart: (() -> Unit)?,
     startIconIsSnooze: Boolean = false,
+    endIsComplete: Boolean = false,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
@@ -154,7 +155,10 @@ fun SwipeableRow(
         onDismiss = { value ->
             when (value) {
                 SwipeToDismissBoxValue.StartToEnd -> { haptics.confirm(); onStartToEnd?.invoke() }
-                SwipeToDismissBoxValue.EndToStart -> { haptics.reject(); onEndToStart?.invoke() }
+                SwipeToDismissBoxValue.EndToStart -> {
+                    if (endIsComplete) haptics.confirm() else haptics.reject()
+                    onEndToStart?.invoke()
+                }
                 else -> Unit
             }
             scope.launch { state.reset() }
@@ -165,7 +169,8 @@ fun SwipeableRow(
                 when (dir) {
                     SwipeToDismissBoxValue.StartToEnd ->
                         if (startIconIsSnooze) MaterialTheme.colorScheme.tertiaryContainer else AppTheme.colors.successContainer
-                    SwipeToDismissBoxValue.EndToStart -> MaterialTheme.colorScheme.errorContainer
+                    SwipeToDismissBoxValue.EndToStart ->
+                        if (endIsComplete) AppTheme.colors.successContainer else MaterialTheme.colorScheme.errorContainer
                     else -> Color.Transparent
                 },
                 label = "swipeBg"
@@ -179,7 +184,9 @@ fun SwipeableRow(
                         if (startIconIsSnooze) Icons.Rounded.Snooze else Icons.Rounded.Check, null,
                         tint = if (startIconIsSnooze) MaterialTheme.colorScheme.onTertiaryContainer else AppTheme.colors.success
                     )
-                    SwipeToDismissBoxValue.EndToStart -> Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.onErrorContainer)
+                    SwipeToDismissBoxValue.EndToStart ->
+                        if (endIsComplete) Icon(Icons.Rounded.Check, null, tint = AppTheme.colors.success)
+                        else Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.onErrorContainer)
                     else -> Unit
                 }
             }

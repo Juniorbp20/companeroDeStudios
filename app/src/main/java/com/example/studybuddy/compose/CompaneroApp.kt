@@ -56,6 +56,10 @@ import com.example.studybuddy.compose.components.FloatingNavBar
 import com.example.studybuddy.compose.components.NavItem
 import com.example.studybuddy.compose.nav.Routes
 import com.example.studybuddy.compose.screens.FocusRoute
+import com.example.studybuddy.compose.screens.AgendaRoute
+import com.example.studybuddy.compose.screens.CalendarRoute
+import com.example.studybuddy.compose.screens.StatsRoute
+import com.example.studybuddy.compose.screens.AchievementsRoute
 import com.example.studybuddy.compose.screens.HomeRoute
 import com.example.studybuddy.compose.screens.SettingsActions
 import com.example.studybuddy.compose.screens.SettingsScreen
@@ -193,6 +197,27 @@ fun CompaneroApp(
                     autoStart = autoStartFocus,
                     onAutoStartConsumed = { autoStartFocus = false }
                 )
+            }
+            composable(Routes.AGENDA, enterTransition = { fadeIn() + scaleIn(initialScale = 0.96f) }, exitTransition = { fadeOut() }) {
+                val postponedTo = stringResource(R.string.agenda_postponed, "%s")
+                AgendaRoute(
+                    vm = vm,
+                    onOpenTask = { go(Routes.taskDetail(it)) },
+                    onOpenCalendar = { go(Routes.CALENDAR) },
+                    onPostponed = { t ->
+                        scope.launch { snackbar.showSnackbar(postponedTo.format(com.example.studybuddy.util.DateUtils.formatFull(t.dueDate))) }
+                    },
+                    contentPadding = barPadding
+                )
+            }
+            composable(Routes.CALENDAR) {
+                CalendarRoute(vm, onBack = { navController.popBackStack() }, onOpenTask = { go(Routes.taskDetail(it)) }, onToggle = toggle)
+            }
+            composable(Routes.STATS) {
+                StatsRoute(vm, onBack = { navController.popBackStack() }, onOpenAchievements = { go(Routes.ACHIEVEMENTS) })
+            }
+            composable(Routes.ACHIEVEMENTS) {
+                AchievementsRoute(onBack = { navController.popBackStack() })
             }
             composable(Routes.TASK_NEW) {
                 TaskEditorScreen(vm = vm, taskId = null, onDone = { navController.popBackStack() })

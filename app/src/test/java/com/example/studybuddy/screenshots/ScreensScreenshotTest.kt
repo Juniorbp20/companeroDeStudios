@@ -13,6 +13,12 @@ import com.example.studybuddy.compose.screens.SettingsActions
 import com.example.studybuddy.compose.screens.SettingsScreen
 import com.example.studybuddy.compose.screens.TaskFilterUi
 import com.example.studybuddy.compose.screens.TasksScreen
+import com.example.studybuddy.compose.screens.AgendaScreen
+import com.example.studybuddy.compose.screens.CalendarScreen
+import com.example.studybuddy.compose.screens.StatsScreen
+import com.example.studybuddy.compose.screens.StatsUi
+import com.example.studybuddy.compose.screens.AchievementsScreen
+import com.example.studybuddy.compose.screens.monthStart
 import com.example.studybuddy.compose.screens.FocusScreen
 import com.example.studybuddy.focus.FocusUiState
 import com.example.studybuddy.util.AmbientSoundPlayer
@@ -89,6 +95,25 @@ class ScreensScreenshotTest {
                 {}, {}, {}, {}, {}, {}, {}, bar
             )
         }
+    }
+
+    @Test fun agendaLight() = paparazzi.snapshot {
+        Screen(false) { AgendaScreen(Samples.tasks, Samples.categories, 1, {}, Samples.NOW, {}, {}, {}, {}, bar) }
+    }
+    @Test fun calendarDark() = paparazzi.snapshot {
+        Screen(true) {
+            CalendarScreen(Samples.tasks, Samples.categories, monthStart(Samples.NOW),
+                com.example.studybuddy.util.DateUtils.startOfDay(Samples.NOW), {}, {}, {}, {}, {},
+                today = com.example.studybuddy.util.DateUtils.startOfDay(Samples.NOW))
+        }
+    }
+    @Test fun statsLight() = paparazzi.snapshot {
+        Screen(false) {
+            StatsScreen(StatsUi(Samples.home.stats, 30, 18, 12, 2, 3, 9, 41, Samples.home.week), {}, {})
+        }
+    }
+    @Test fun achievementsLight() = paparazzi.snapshot {
+        Screen(false) { AchievementsScreen(Samples.home.stats, setOf("first_task", "tasks_10", "first_focus", "streak_3"), {}) }
     }
 
     @Test fun settingsLight() = paparazzi.snapshot {
