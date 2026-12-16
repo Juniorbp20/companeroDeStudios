@@ -437,4 +437,15 @@
     <string name="detail_reminder_off">No reminder</string>
     <string name="focus_break_hint_short">Take a breather! Stretch and drink some water ☕</string>
     <string name="focus_break_hint_long">Well-earned long break! Unplug for a while 🌿</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Let\'s go!</string>
+    <string name="onboarding_goal_title">How much do you want to study each day?</string>
+    <string name="onboarding_goal_desc">Set a daily goal. Every focus session adds to your progress and your streak.</string>
+    <string name="onboarding_subject_title">Your first subject</string>
+    <string name="onboarding_subject_desc">Organize schedule, exams and notes by subject. You can do this later.</string>
+    <string name="onboarding_notif_title">Never miss a thing</string>
+    <string name="onboarding_notif_desc">Turn on notifications to get reminders for tasks, exams and the end of each Pomodoro.</string>
+    <string name="onboarding_notif_allow">Turn on notifications</string>
+    <string name="onboarding_notif_on">Notifications are on</string>
 </resources>

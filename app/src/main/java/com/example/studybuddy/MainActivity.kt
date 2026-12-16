@@ -1,5 +1,7 @@
 package com.example.studybuddy
 
+import com.example.studybuddy.util.OnboardingPrefs
+
 import android.Manifest
 import android.app.ProgressDialog
 import android.content.Intent
@@ -25,7 +27,6 @@ import com.example.studybuddy.compose.CompaneroApp
 import com.example.studybuddy.compose.nav.Routes
 import com.example.studybuddy.compose.screens.SettingsActions
 import com.example.studybuddy.compose.theme.CompaneroTheme
-import com.example.studybuddy.game.GameUi
 import com.example.studybuddy.notification.AlarmManagerHelper
 import com.example.studybuddy.notification.DailyOverdueWorker
 import com.example.studybuddy.notification.NotificationHelper
@@ -94,6 +95,7 @@ class MainActivity : AppCompatActivity() {
         scheduleOverdueWorker()
         cancelLegacySyncWork()
 
+        val showOnboarding = !OnboardingPrefs.isDone(this)
         setContent {
             CompaneroTheme {
                 CompaneroApp(
@@ -110,6 +112,7 @@ class MainActivity : AppCompatActivity() {
                     externalRoute = pendingRoute,
                     onExternalRouteHandled = { pendingRoute = null },
                     exactAlarmPrompt = exactAlarmPrompt,
+                    showOnboarding = showOnboarding,
                     onOpenExactAlarmSettings = {
                         startActivity(Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
                     }
@@ -117,9 +120,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        requestPermissions()
+        // La bienvenida pide el permiso de notificaciones en su último paso.
+        requestPermissions(askNotifications = !showOnboarding)
         checkDailyGoalReminder()
-        GameUi.observeEvents(this)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -165,8 +168,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun requestPermissions() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+    private fun requestPermissions(askNotifications: Boolean) {
+        if (askNotifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
             != PackageManager.PERMISSION_GRANTED
         ) {

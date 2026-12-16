@@ -14,6 +14,8 @@ import com.example.studybuddy.compose.screens.SettingsScreen
 import com.example.studybuddy.compose.screens.TaskFilterUi
 import com.example.studybuddy.compose.screens.TasksScreen
 import com.example.studybuddy.compose.screens.AgendaScreen
+import androidx.compose.foundation.layout.padding
+import com.example.studybuddy.compose.screens.OnboardingScreen
 import com.example.studybuddy.compose.screens.SubjectsScreen
 import com.example.studybuddy.compose.screens.SubjectDetailScreen
 import com.example.studybuddy.compose.screens.CalendarScreen
@@ -148,6 +150,30 @@ class ScreensScreenshotTest {
         Screen(false) {
             SubjectDetailScreen(Samples.categories[1], subjClasses.filter { it.categoryId == 2 }, subjExams.filter { it.categoryId == 2 },
                 subjNotes, Samples.NOW, 1, {}, {}, {}, {}, {})
+        }
+    }
+
+    private fun onboarding(page: Int, dark: Boolean) = paparazzi.snapshot {
+        Screen(dark) {
+            OnboardingScreen(
+                pager = androidx.compose.foundation.pager.rememberPagerState(initialPage = page) { 3 },
+                goal = 2f, onGoal = {}, subjectName = if (page == 1) "Biología" else "", onSubjectName = {},
+                subjectColor = com.example.studybuddy.model.CategoryEntity.CUSTOM_COLORS[1], onSubjectColor = {},
+                notificationsOn = false, onRequestNotifications = {}, onFinish = {}
+            )
+        }
+    }
+    @Test fun onboardingGoalLight() = onboarding(0, false)
+    @Test fun onboardingSubjectDark() = onboarding(1, true)
+    @Test fun onboardingNotifLight() = onboarding(2, false)
+
+    @Test fun celebrationLight() = paparazzi.snapshot {
+        Screen(false) {
+            androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(24.dp)) {
+                com.example.studybuddy.compose.components.CelebrationCard(
+                    com.example.studybuddy.game.GameEvent(35, 3, listOf(com.example.studybuddy.game.GamificationEngine.ACHIEVEMENTS[1])), {}
+                )
+            }
         }
     }
 

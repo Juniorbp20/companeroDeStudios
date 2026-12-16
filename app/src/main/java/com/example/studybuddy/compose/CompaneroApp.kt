@@ -60,6 +60,8 @@ import com.example.studybuddy.compose.screens.AgendaRoute
 import com.example.studybuddy.compose.screens.CalendarRoute
 import com.example.studybuddy.compose.screens.StatsRoute
 import com.example.studybuddy.compose.screens.SubjectsRoute
+import com.example.studybuddy.compose.screens.OnboardingRoute
+import com.example.studybuddy.compose.components.CelebrationHost
 import com.example.studybuddy.compose.screens.SubjectDetailRoute
 import com.example.studybuddy.compose.screens.AchievementsRoute
 import com.example.studybuddy.compose.screens.HomeRoute
@@ -87,6 +89,7 @@ fun CompaneroApp(
     onExternalRouteHandled: () -> Unit,
     exactAlarmPrompt: Boolean = false,
     onOpenExactAlarmSettings: () -> Unit = {},
+    showOnboarding: Boolean = false,
     navController: NavHostController = rememberNavController()
 ) {
     val snackbar = remember { SnackbarHostState() }
@@ -154,7 +157,7 @@ fun CompaneroApp(
     Box(Modifier.fillMaxSize()) {
         NavHost(
             navController = navController,
-            startDestination = Routes.HOME,
+            startDestination = if (showOnboarding) Routes.ONBOARDING else Routes.HOME,
             enterTransition = { slideInHorizontally(springSpec) { it / 4 } + fadeIn() },
             exitTransition = { fadeOut() },
             popEnterTransition = { fadeIn() },
@@ -202,6 +205,11 @@ fun CompaneroApp(
                     },
                     contentPadding = barPadding
                 )
+            }
+            composable(Routes.ONBOARDING, exitTransition = { fadeOut() + scaleOut(targetScale = 1.05f) }) {
+                OnboardingRoute(onFinish = {
+                    navController.navigate(Routes.HOME) { popUpTo(Routes.ONBOARDING) { inclusive = true } }
+                })
             }
             composable(Routes.SUBJECTS, enterTransition = { fadeIn() + scaleIn(initialScale = 0.96f) }, exitTransition = { fadeOut() }) {
                 SubjectsRoute(onOpenSubject = { go(Routes.subjectDetail(it)) }, contentPadding = barPadding)
@@ -265,6 +273,8 @@ fun CompaneroApp(
                 onFab = { go(Routes.TASK_NEW) }
             )
         }
+
+        CelebrationHost(snackbar)
 
         SnackbarHost(
             snackbar,
