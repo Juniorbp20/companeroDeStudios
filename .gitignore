@@ -22,3 +22,6 @@ keystore/
 
 # Configuración local del IDE
 .idea/
+
+# Capturas Paparazzi (se generan con recordPaparazziDebug)
+app/src/test/snapshots/
