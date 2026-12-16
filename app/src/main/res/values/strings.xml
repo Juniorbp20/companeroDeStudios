@@ -2,54 +2,32 @@
     <string name="app_name">Compañero de Estudios</string>
 
     <!-- General -->
-    <string name="action_add_task">Agregar nueva tarea</string>
     <string name="action_delete_task">Eliminar tarea</string>
     <string name="action_edit_task">Editar tarea</string>
     <string name="cancel">Cancelar</string>
     <string name="save">Guardar</string>
 
     <!-- Main -->
-    <string name="main_title">StudyBuddy</string>
     <string name="search_hint">Buscar tareas...</string>
     <string name="nav_dashboard">Inicio</string>
     <string name="nav_tasks">Tareas</string>
     <string name="nav_focus">Pomodoro</string>
-    <string name="nav_calendar">Calendario</string>
     <string name="nav_agenda">Agenda</string>
     <string name="nav_subjects">Asignaturas</string>
-    <string name="nav_statistics">Progreso</string>
-    <string name="dashboard_title">Panel de Estudio</string>
-    <string name="dashboard_greeting">¡Hola de nuevo! ✨</string>
     <string name="dashboard_greeting_morning">¡Buenos días! ☀️</string>
     <string name="dashboard_greeting_afternoon">¡Buenas tardes! 🌤️</string>
     <string name="dashboard_greeting_evening">¡Buenas noches! 🌙</string>
-    <string name="dashboard_section_stats">Estadísticas de hoy</string>
-    <string name="dashboard_trends_title">Tendencia de horas de estudio</string>
-    <string name="dashboard_trends_recharts">Gráficos Recharts</string>
     <string name="dashboard_stat_study_time">Tiempo de estudio</string>
     <string name="dashboard_stat_pomodoros">Sesiones Pomodoro</string>
     <string name="dashboard_stat_completed_tasks">Completadas hoy</string>
     <string name="dashboard_stat_pending_tasks">Pendientes</string>
     <string name="dashboard_quick_start_title">Modo Enfoque Pomodoro</string>
-    <string name="dashboard_quick_start_subtitle">Sesión de estudio para maximizar tu concentración</string>
     <string name="dashboard_quick_start_btn">Iniciar Pomodoro ⏱️</string>
     <string name="dashboard_quick_start_sessions_today">%1$d sesiones hoy</string>
     <string name="dashboard_upcoming_tasks">Próximas tareas</string>
     <string name="dashboard_view_all_tasks">Ver todas</string>
     <string name="dashboard_no_upcoming_title">¡Todo al día! 🎉</string>
-    <string name="dashboard_no_upcoming_subtitle">No tienes tareas pendientes pendientes en este momento.</string>
-    <string name="dashboard_progress_title">Tu jornada de estudio</string>
-    <string name="dashboard_progress_summary">%1$d de %2$d tareas listas (%3$d%%)</string>
-    <string name="dashboard_quick_pomodoro">Iniciar Pomodoro ⏱️</string>
-    <string name="task_overdue_badge">Vencida</string>
-    <string name="action_create_first_task">Crear primera tarea</string>
-    <string name="filter_all_categories">Todas</string>
-    <string name="filter_all_priorities">Toda prioridad</string>
-    <string name="filter_high">Alta</string>
-    <string name="filter_medium">Media</string>
-    <string name="filter_low">Baja</string>
     <string name="empty_title">No hay tareas todavía</string>
-    <string name="empty_subtitle">Pulsa el botón + para crear tu primera tarea</string>
     <string name="no_results">No hay resultados para el filtro</string>
     <string name="task_deleted">Tarea eliminada</string>
     <string name="undo">Deshacer</string>
@@ -58,33 +36,24 @@
     <string name="exact_alarm_action">Configurar</string>
 
     <!-- Menú -->
-    <string name="menu_more">Más opciones</string>
     <string name="menu_statistics">Estadísticas</string>
     <string name="menu_export">Exportar tareas</string>
     <string name="menu_import">Importar tareas</string>
     <string name="menu_export_csv">Exportar a CSV</string>
     <string name="menu_calendar">Calendario</string>
-    <string name="menu_focus">Modo enfoque</string>
-    <string name="menu_theme">Tema</string>
     <string name="menu_theme_system">Sistema</string>
     <string name="menu_theme_light">Claro</string>
     <string name="menu_theme_dark">Oscuro</string>
-    <string name="modern_menu_header_title">StudyBuddy</string>
-    <string name="modern_menu_header_subtitle">Opciones y herramientas</string>
     <string name="modern_menu_section_productivity">Productividad y Enfoque</string>
     <string name="modern_menu_section_backup">Datos y Copias de Seguridad</string>
     <string name="modern_menu_section_appearance">Apariencia</string>
     <string name="modern_menu_section_about">Aplicación y Soporte</string>
-    <string name="modern_menu_stats_desc">Métricas de horas y tendencias Recharts</string>
+    <string name="modern_menu_stats_desc">Métricas de horas y tendencias</string>
     <string name="modern_menu_calendar_desc">Vista mensual y entregas programadas</string>
-    <string name="modern_menu_focus_desc">Temporizador Pomodoro con sonido</string>
     <string name="modern_menu_export_desc">Respaldo completo de tareas (JSON)</string>
     <string name="modern_menu_export_csv_desc">Compatible con Excel y Google Sheets</string>
     <string name="modern_menu_import_desc">Restaurar tareas desde un archivo JSON</string>
-    <string name="modern_menu_theme_desc">Selecciona el modo visual preferido</string>
     <string name="modern_menu_update_desc">Verificar si hay una versión más reciente</string>
-    <string name="modern_menu_about_desc">Información de la versión y créditos</string>
-    <string name="modern_menu_goal_desc">Meta diaria de estudio (%1$s h)</string>
 
     <!-- Actualizaciones -->
     <string name="menu_check_update">Buscar actualizaciones</string>
@@ -110,12 +79,8 @@
     <string name="task_title_hint">Título</string>
     <string name="task_description_hint">Descripción</string>
     <string name="task_title_required">El título es obligatorio</string>
-    <string name="date_time_label">Fecha y hora</string>
-    <string name="select_date">Seleccionar Fecha</string>
     <string name="change_date">Cambiar fecha</string>
     <string name="change_time">Cambiar hora</string>
-    <string name="time_label">Hora seleccionada</string>
-    <string name="select_time">Seleccionar Hora</string>
     <string name="category_label">Categoría</string>
     <string name="priority_label">Prioridad</string>
     <string name="reminder_switch">Recordatorio con notificación</string>
@@ -129,7 +94,6 @@
     <string name="update_task">Actualizar Tarea</string>
     <string name="task_saved">Tarea guardada</string>
     <string name="task_updated">Tarea actualizada</string>
-    <string name="select_date_time_warning">Selecciona una fecha y hora válidas</string>
     <string name="past_date_warning">La fecha seleccionada ya pasó. ¿Guardar de todos modos?</string>
     <string name="yes">Sí</string>
     <string name="delete">Eliminar</string>
@@ -141,23 +105,13 @@
     <string name="category_personal">Personal</string>
     <string name="new_category">Nueva categoría</string>
     <string name="category_name_hint">Nombre de la categoría</string>
-    <string name="category_name_required">Escribe el nombre de la categoría</string>
-    <string name="category_icon_label">Elige un icono</string>
-    <string name="category_color_label">Elige un color</string>
-    <string name="delete_category_title">Eliminar categoría</string>
-    <string name="delete_category_message">Se eliminará la categoría "%1$s" y sus tareas pasarán a "General". ¿Continuar?</string>
 
     <!-- Detalle -->
     <string name="detail_title">Detalle de la tarea</string>
     <string name="mark_completed">Marcar como completada</string>
-    <string name="no_description">Sin descripción</string>
-    <string name="no_tags">Sin etiquetas</string>
-    <string name="reminder_on">Recordatorio activado</string>
-    <string name="reminder_off">Sin recordatorio</string>
     <string name="subtasks_label">Subtareas</string>
     <string name="subtask_hint">Nueva subtarea</string>
     <string name="subtask_add">Añadir</string>
-    <string name="subtask_required">Escribe el título de la subtarea</string>
     <string name="empty_subtasks">Sin subtareas</string>
 
     <!-- Estadísticas -->
@@ -177,10 +131,8 @@
     <string name="calendar_title">Calendario</string>
     <string name="prev_month">Mes anterior</string>
     <string name="next_month">Mes siguiente</string>
-    <string name="no_tasks_day">Sin tareas este día</string>
 
     <!-- Enfoque -->
-    <string name="focus_title">Modo Pomodoro</string>
     <string name="focus_mode">Enfoque</string>
     <string name="break_mode">Descanso</string>
     <string name="break_short_mode">Descanso Corto</string>
@@ -188,14 +140,11 @@
     <string name="focus_cycle_indicator">Sesión %1$d de %2$d</string>
     <string name="focus_start">Comenzar</string>
     <string name="focus_pause">Pausar</string>
-    <string name="focus_resume">Continuar</string>
     <string name="focus_reset">Reiniciar</string>
     <string name="focus_skip">Saltar intervalo</string>
-    <string name="focus_settings">Configurar intervalos</string>
     <string name="focus_preset_classic">25/5 Clásico</string>
     <string name="focus_preset_deep">50/10 Profundo</string>
     <string name="focus_preset_sprint">15/3 Rápido</string>
-    <string name="focus_preset_custom">Personalizado</string>
     <string name="focus_config_title">Intervalos Pomodoro</string>
     <string name="focus_work_label">Tiempo de enfoque (min)</string>
     <string name="focus_short_break_label">Descanso corto (min)</string>
@@ -204,15 +153,8 @@
     <string name="focus_sessions_label">Sesiones hoy: %1$d · Total: %2$d</string>
     <string name="focus_completed_toast">¡Sesión completada! Tómate un descanso</string>
     <string name="focus_break_toast">Descanso terminado. ¡A concentrarse!</string>
-    <string name="focus_time_hint">Toca el tiempo o usa los ajustes para configurar</string>
-    <string name="focus_work_duration_title">Duración de Enfoque (minutos)</string>
-    <string name="focus_break_duration_title">Duración de Descanso (minutos)</string>
     <string name="focus_pause_to_change">Pausa el temporizador para cambiar el tiempo</string>
     <string name="focus_sound_alert">Alerta sonora</string>
-    <string name="focus_sound_enabled">Sonido de alerta activado</string>
-    <string name="focus_sound_disabled">Sonido de alerta desactivado</string>
-    <string name="focus_sound_preview">Probar sonido</string>
-    <string name="focus_sound_subtitle">Campana suave no intrusiva al terminar cada intervalo</string>
     <string name="notification_channel_focus">Temporizador Pomodoro</string>
     <string name="notification_channel_focus_desc">Notificaciones al finalizar sesiones de estudio y descansos</string>
     <string name="notification_focus_done_title">¡Sesión de enfoque completada! 🎯</string>
@@ -221,7 +163,6 @@
     <string name="notification_break_done_body">¿Listo para retomar tu sesión de estudio?</string>
     <string name="notification_focus_running_title">Temporizador Pomodoro</string>
     <string name="notification_focus_running_body">%1$s restante · %2$s</string>
-    <string name="action_open_focus">Abrir temporizador</string>
 
     <!-- Export/Import -->
     <string name="export_success">Tareas exportadas (%1$d)</string>
@@ -250,34 +191,16 @@
     <string name="notification_goal_body_not_started">Aún no has comenzado tu meta de %1$s h de hoy. ¡Inicia un Pomodoro para avanzar!</string>
     <string name="notification_goal_action_start">Iniciar Pomodoro ⏱️</string>
     <string name="daily_goal_card_title">Objetivo diario de estudio</string>
-    <string name="daily_goal_card_unmet_title">¡Aún no alcanzas tu meta de hoy!</string>
     <string name="daily_goal_card_met_title">¡Meta diaria cumplida! 🎉</string>
-    <string name="daily_goal_card_met_desc">Has completado %1$s de estudio hoy, superando tu meta de %2$s h. ¡Excelente trabajo!</string>
-    <string name="daily_goal_card_progress">%1$s de %2$s h (%3$d%%) · Faltan %4$s</string>
     <string name="daily_goal_dialog_title">Configurar meta diaria</string>
-    <string name="daily_goal_dialog_desc">¿Cuántas horas te gustaría estudiar cada día?</string>
-    <string name="daily_goal_saved">Meta diaria guardada: %1$s h</string>
-    <string name="daily_goal_toast_reminded">🎯 Recordatorio: Aún no has alcanzado tu meta diaria de estudio.</string>
 
 
     <!-- Calendario -->
-    <string-array name="day_names_short">
-        <item>L</item>
-        <item>M</item>
-        <item>X</item>
-        <item>J</item>
-        <item>V</item>
-        <item>S</item>
-        <item>D</item>
-    </string-array>
 
     <!-- Gamificación -->
-    <string name="game_level">Nivel %1$d</string>
     <string name="game_level_rank">Nivel %1$d · %2$s</string>
     <string name="game_xp_progress">%1$d / %2$d XP</string>
-    <string name="game_xp_total">%1$d XP totales</string>
     <string name="game_streak_days">🔥 %1$d días</string>
-    <string name="game_streak_label">Racha</string>
     <string name="game_best_streak">Mejor racha: %1$d días</string>
     <string name="game_streak_zero">¡Empieza tu racha hoy!</string>
     <string name="game_view_achievements">Ver logros</string>
@@ -359,7 +282,6 @@
     <string name="agenda_swipe_hint">Desliza → para posponer un día · ← para completar</string>
     <string name="agenda_empty_emoji">🎉</string>
     <string name="agenda_empty">¡Nada pendiente! Disfruta tu tiempo libre</string>
-    <string name="agenda_add">Nueva tarea</string>
     <string name="agenda_complete">Completar tarea</string>
     <string name="agenda_month_view">Vista mensual</string>
     <string name="agenda_overdue">⚠️ Vencidas</string>
@@ -368,8 +290,6 @@
     <string name="agenda_later">🗓️ Más adelante</string>
     <string name="agenda_no_date">📥 Sin fecha</string>
     <string name="agenda_postponed">Pospuesta al %1$s</string>
-    <string name="agenda_completed">¡Tarea completada! ✅</string>
-    <string name="agenda_no_time">Sin hora</string>
 
     <!-- Asignaturas -->
     <string name="subjects_title">Asignaturas</string>
@@ -398,17 +318,15 @@
     <string name="exam_add_title">Nuevo examen</string>
     <string name="exam_title_hint">Examen (ej. Parcial tema 1–4)</string>
     <string name="exam_notes_hint">Temas o notas (opcional)</string>
-    <string name="exam_pick_date">📅 Fecha</string>
-    <string name="exam_pick_time">🕘 Hora</string>
     <string name="exam_today">¡Hoy!</string>
     <string name="exam_tomorrow">Mañana</string>
     <string name="exam_in_days">%1$d días</string>
     <string name="exam_past">Ya pasó</string>
+    <string name="exam_days_short">días</string>
     <string name="note_add_title">Nueva nota</string>
     <string name="note_hint">Escribe tu nota…</string>
     <string name="note_pin">Fijar / desfijar</string>
     <string name="item_delete_confirm">¿Eliminar este elemento?</string>
-    <string name="item_options">Opciones</string>
 
     <!-- Formulario de tarea -->
     <string name="add_section_what">✏️ ¿Qué tienes que hacer?</string>
@@ -419,4 +337,32 @@
     <string name="add_priority_high">🔴 Alta</string>
     <string name="chart_subtitle">Tareas completadas en los últimos 7 días · hoy en coral</string>
     <string name="calendar_empty_friendly">🌤️ Día libre: no tienes tareas para esta fecha</string>
+
+    <!-- Interfaz Compose -->
+    <string name="settings_title">Ajustes</string>
+    <string name="back">Volver</string>
+    <string name="home_week_title">Esta semana</string>
+    <string name="home_see_stats">Ver estadísticas</string>
+    <string name="home_goal_progress">%1$s de %2$s</string>
+    <string name="home_goal_start">Estudiar</string>
+    <string name="home_goal_edit">Cambiar</string>
+    <string name="settings_goal_value">%1$s h al día</string>
+    <string name="settings_goal_reminder">Recordatorio de la meta</string>
+    <string name="settings_goal_reminder_desc">Aviso si aún no has cumplido tu meta diaria</string>
+    <string name="settings_goal_option">%1$s h (%2$d min)</string>
+    <string name="detail_reminder_on">Recordatorio activado</string>
+    <string name="detail_reminder_off">Sin recordatorio</string>
+    <string name="focus_break_hint_short">¡Toma un respiro! Estírate y bebe agua ☕</string>
+    <string name="focus_break_hint_long">¡Descanso largo merecido! Desconecta un rato 🌿</string>
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_next">Siguiente</string>
+    <string name="onboarding_start">¡Empezar!</string>
+    <string name="onboarding_goal_title">¿Cuánto quieres estudiar al día?</string>
+    <string name="onboarding_goal_desc">Fija una meta diaria. Cada sesión de enfoque suma a tu progreso y a tu racha.</string>
+    <string name="onboarding_subject_title">Tu primera asignatura</string>
+    <string name="onboarding_subject_desc">Organiza horario, exámenes y notas por asignatura. Puedes dejarlo para después.</string>
+    <string name="onboarding_notif_title">No se te escapará nada</string>
+    <string name="onboarding_notif_desc">Activa las notificaciones para recibir recordatorios de tareas, exámenes y el fin de cada Pomodoro.</string>
+    <string name="onboarding_notif_allow">Activar notificaciones</string>
+    <string name="onboarding_notif_on">Notificaciones activadas</string>
 </resources>

@@ -12,9 +12,9 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.example.studybuddy.FocusActivity
 import com.example.studybuddy.MainActivity
 import com.example.studybuddy.R
+import com.example.studybuddy.compose.nav.Routes
 import com.example.studybuddy.util.StudyGoalManager
 import java.util.Locale
 
@@ -148,8 +148,9 @@ class NotificationHelper(private val context: Context) {
     fun showFocusCompletedNotification(breakMinutes: Int, isLongBreak: Boolean) {
         if (!canPostNotifications()) return
 
-        val intent = Intent(context, FocusActivity::class.java).apply {
+        val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(MainActivity.EXTRA_ROUTE, Routes.FOCUS)
         }
         val pendingIntent = PendingIntent.getActivity(
             context,
@@ -174,8 +175,9 @@ class NotificationHelper(private val context: Context) {
     fun showBreakCompletedNotification() {
         if (!canPostNotifications()) return
 
-        val intent = Intent(context, FocusActivity::class.java).apply {
+        val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(MainActivity.EXTRA_ROUTE, Routes.FOCUS)
         }
         val pendingIntent = PendingIntent.getActivity(
             context,
@@ -200,8 +202,9 @@ class NotificationHelper(private val context: Context) {
     fun showFocusOngoingNotification(timeText: String, isFocus: Boolean, sessionProgress: String) {
         if (!canPostNotifications()) return
 
-        val intent = Intent(context, FocusActivity::class.java).apply {
+        val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(MainActivity.EXTRA_ROUTE, Routes.FOCUS)
         }
         val pendingIntent = PendingIntent.getActivity(
             context,
@@ -259,9 +262,9 @@ class NotificationHelper(private val context: Context) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val focusIntent = Intent(context, FocusActivity::class.java).apply {
+        val focusIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            putExtra(FocusActivity.EXTRA_START_IMMEDIATELY, true)
+            putExtra(MainActivity.EXTRA_ROUTE, Routes.FOCUS_START)
         }
         val pendingFocusIntent = PendingIntent.getActivity(
             context,
