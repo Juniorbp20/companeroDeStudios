@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.studybuddy.R
+import com.example.studybuddy.compose.components.appChipColors
 import com.example.studybuddy.compose.components.ColorDot
 import com.example.studybuddy.compose.components.EmptyState
 import com.example.studybuddy.compose.components.SwipeableRow
@@ -171,7 +172,8 @@ fun TasksScreen(
                             )
                         )
                     },
-                    shape = RoundedCornerShape(50)
+                    shape = RoundedCornerShape(50),
+                    colors = appChipColors()
                 )
             }
             items(tags, key = { "t$it" }) { tag ->
@@ -183,7 +185,8 @@ fun TasksScreen(
                         onFilter(filter.copy(tag = if (selected) null else tag))
                     },
                     label = { Text("#$tag") },
-                    shape = RoundedCornerShape(50)
+                    shape = RoundedCornerShape(50),
+                    colors = appChipColors()
                 )
             }
         }

@@ -37,6 +37,8 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -53,6 +55,7 @@ import com.example.studybuddy.R
 import com.example.studybuddy.compose.components.FloatingNavBar
 import com.example.studybuddy.compose.components.NavItem
 import com.example.studybuddy.compose.nav.Routes
+import com.example.studybuddy.compose.screens.FocusRoute
 import com.example.studybuddy.compose.screens.HomeRoute
 import com.example.studybuddy.compose.screens.SettingsActions
 import com.example.studybuddy.compose.screens.SettingsScreen
@@ -93,7 +96,13 @@ fun CompaneroApp(
     val entry by navController.currentBackStackEntryAsState()
     val current = entry?.destination?.route
 
-    fun go(route: String) {
+    var autoStartFocus by remember { mutableStateOf(false) }
+
+    fun go(target: String) {
+        val route = if (target == Routes.FOCUS_START) {
+            autoStartFocus = true
+            Routes.FOCUS
+        } else target
         if (legacy.open(route)) return
         if (route in Routes.TABS) {
             navController.navigate(route) {
@@ -160,7 +169,7 @@ fun CompaneroApp(
                     onOpenTask = { go(Routes.taskDetail(it)) },
                     onToggleTask = toggle,
                     onSeeAllTasks = { go(Routes.TASKS) },
-                    onStartFocus = { go(Routes.FOCUS) },
+                    onStartFocus = { go(Routes.FOCUS_START) },
                     onOpenAchievements = { go(Routes.ACHIEVEMENTS) },
                     onOpenStats = { go(Routes.STATS) },
                     onOpenSettings = { go(Routes.SETTINGS) },
@@ -175,6 +184,14 @@ fun CompaneroApp(
                     onToggleTask = toggle,
                     onDeleteTask = delete,
                     contentPadding = barPadding
+                )
+            }
+            composable(Routes.FOCUS, enterTransition = { fadeIn() + scaleIn(initialScale = 0.96f) }, exitTransition = { fadeOut() }) {
+                FocusRoute(
+                    taskVm = vm,
+                    contentPadding = barPadding,
+                    autoStart = autoStartFocus,
+                    onAutoStartConsumed = { autoStartFocus = false }
                 )
             }
             composable(Routes.TASK_NEW) {

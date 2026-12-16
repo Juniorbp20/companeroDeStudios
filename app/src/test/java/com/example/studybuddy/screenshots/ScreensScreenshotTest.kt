@@ -13,6 +13,9 @@ import com.example.studybuddy.compose.screens.SettingsActions
 import com.example.studybuddy.compose.screens.SettingsScreen
 import com.example.studybuddy.compose.screens.TaskFilterUi
 import com.example.studybuddy.compose.screens.TasksScreen
+import com.example.studybuddy.compose.screens.FocusScreen
+import com.example.studybuddy.focus.FocusUiState
+import com.example.studybuddy.util.AmbientSoundPlayer
 import com.example.studybuddy.compose.screens.TaskDetailScreen
 import com.example.studybuddy.model.SubTask
 import com.example.studybuddy.game.GameStats
@@ -65,6 +68,25 @@ class ScreensScreenshotTest {
                 Samples.categories[1],
                 listOf(SubTask(1, 1, "Resumen del tema", true), SubTask(2, 1, "Hacer esquema", false)),
                 50, {}, {}, {}, {}, {}, { _, _ -> }, {}
+            )
+        }
+    }
+
+    @Test fun focusLight() = paparazzi.snapshot {
+        Screen(false) {
+            FocusScreen(
+                FocusUiState(remainingMillis = 14 * 60_000L + 32_000, isRunning = true, completedCycles = 1,
+                    sessionsToday = 3, totalSessions = 41, linkedTaskId = 1, linkedTaskTitle = "Repasar tema 4 de Biología",
+                    linkedTaskMinutes = 50, ambient = AmbientSoundPlayer.Type.RAIN),
+                {}, {}, {}, {}, {}, {}, {}, bar
+            )
+        }
+    }
+    @Test fun focusBreakDark() = paparazzi.snapshot {
+        Screen(true) {
+            FocusScreen(
+                FocusUiState(mode = 1, remainingMillis = 3 * 60_000L, completedCycles = 2, sessionsToday = 2, totalSessions = 40),
+                {}, {}, {}, {}, {}, {}, {}, bar
             )
         }
     }

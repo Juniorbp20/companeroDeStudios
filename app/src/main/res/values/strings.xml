@@ -434,4 +434,6 @@
     <string name="settings_goal_option">%1$s h (%2$d min)</string>
     <string name="detail_reminder_on">Recordatorio activado</string>
     <string name="detail_reminder_off">Sin recordatorio</string>
+    <string name="focus_break_hint_short">¡Toma un respiro! Estírate y bebe agua ☕</string>
+    <string name="focus_break_hint_long">¡Descanso largo merecido! Desconecta un rato 🌿</string>
 </resources>

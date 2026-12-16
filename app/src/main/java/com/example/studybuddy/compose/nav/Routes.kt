@@ -5,6 +5,8 @@ object Routes {
     const val HOME = "home"
     const val TASKS = "tasks"
     const val FOCUS = "focus"
+    /** Abre Enfoque y arranca el temporizador. No es un destino: lo traduce CompaneroApp. */
+    const val FOCUS_START = "focus/start"
     const val AGENDA = "agenda"
     const val SUBJECTS = "subjects"
     const val SETTINGS = "settings"
@@ -28,7 +30,7 @@ object Routes {
     /** Rutas que un Intent externo (notificación, widget) puede pedir abrir. */
     fun fromExternal(value: String?): String? = when {
         value == null -> null
-        value in TABS -> value
+        value in TABS || value == FOCUS_START -> value
         value.startsWith("task/") -> value
         value in listOf(STATS, CALENDAR, ACHIEVEMENTS, SETTINGS) -> value
         else -> null

@@ -434,4 +434,6 @@
     <string name="settings_goal_option">%1$s h (%2$d min)</string>
     <string name="detail_reminder_on">Reminder on</string>
     <string name="detail_reminder_off">No reminder</string>
+    <string name="focus_break_hint_short">Take a breather! Stretch and drink some water ☕</string>
+    <string name="focus_break_hint_long">Well-earned long break! Unplug for a while 🌿</string>
 </resources>

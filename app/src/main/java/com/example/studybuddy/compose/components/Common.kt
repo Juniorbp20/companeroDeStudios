@@ -132,3 +132,12 @@ fun ColorDot(color: Color, modifier: Modifier = Modifier, size: Int = 10) {
 
 @Composable
 fun rememberInteraction() = remember { MutableInteractionSource() }
+
+/** Colores de chip seleccionables coherentes con el primario (en lugar del coral secundario). */
+@Composable
+fun appChipColors(selected: Color = MaterialTheme.colorScheme.primaryContainer) =
+    androidx.compose.material3.FilterChipDefaults.filterChipColors(
+        selectedContainerColor = selected,
+        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer
+    )

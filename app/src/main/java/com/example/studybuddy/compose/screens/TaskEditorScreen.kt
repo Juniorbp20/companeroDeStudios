@@ -70,6 +70,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.studybuddy.R
+import com.example.studybuddy.compose.components.appChipColors
 import com.example.studybuddy.compose.components.rememberHaptics
 import com.example.studybuddy.model.CategoryEntity
 import com.example.studybuddy.model.Priority
@@ -230,7 +231,8 @@ fun TaskEditorScreen(vm: TaskViewModel, taskId: Int?, onDone: () -> Unit) {
                             selected = repeat == value,
                             onClick = { haptics.tick(); repeat = value },
                             label = { Text(stringResource(label)) },
-                            shape = RoundedCornerShape(50)
+                            shape = RoundedCornerShape(50),
+                            colors = appChipColors()
                         )
                     }
                 }
@@ -273,7 +275,8 @@ fun TaskEditorScreen(vm: TaskViewModel, taskId: Int?, onDone: () -> Unit) {
                             selected = priority == value,
                             onClick = { haptics.tick(); priority = value },
                             label = { Text(stringResource(label)) },
-                            shape = RoundedCornerShape(50)
+                            shape = RoundedCornerShape(50),
+                            colors = appChipColors()
                         )
                     }
                 }
