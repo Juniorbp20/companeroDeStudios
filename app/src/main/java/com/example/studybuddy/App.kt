@@ -35,6 +35,7 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.example.studybuddy.util.ThemePrefs.apply(this)
         MobileAds.initialize(this) {
             if (BuildConfig.DEBUG) {
                 MobileAds.setRequestConfiguration(

@@ -1,0 +1,62 @@
+package com.example.studybuddy.screenshots
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import app.cash.paparazzi.DeviceConfig
+import app.cash.paparazzi.Paparazzi
+import com.example.studybuddy.compose.components.BarPoint
+import com.example.studybuddy.compose.screens.GoalUi
+import com.example.studybuddy.compose.screens.HomeScreen
+import com.example.studybuddy.compose.screens.HomeUi
+import com.example.studybuddy.compose.screens.SettingsActions
+import com.example.studybuddy.compose.screens.SettingsScreen
+import com.example.studybuddy.compose.screens.TaskFilterUi
+import com.example.studybuddy.compose.screens.TasksScreen
+import com.example.studybuddy.game.GameStats
+import com.example.studybuddy.model.CategoryEntity
+import com.example.studybuddy.model.Priority
+import com.example.studybuddy.model.Task
+import org.junit.Rule
+import org.junit.Test
+
+/** Datos de ejemplo compartidos por las capturas. */
+object Samples {
+    const val NOW = 1_765_900_000_000L
+    val categories = CategoryEntity.defaultCategories()
+    val tasks = listOf(
+        Task(id = 1, title = "Repasar tema 4 de Biología", dueDate = NOW + 3_600_000, priority = Priority.HIGH, categoryId = 2, tags = "examen"),
+        Task(id = 2, title = "Entregar informe de prácticas", dueDate = NOW + 86_400_000, priority = Priority.MEDIUM, categoryId = 3),
+        Task(id = 3, title = "Ir al gimnasio", dueDate = NOW - 7_200_000, priority = Priority.LOW, categoryId = 4),
+        Task(id = 4, title = "Leer capítulo 3 de Historia", dueDate = NOW + 2 * 86_400_000, priority = Priority.MEDIUM, categoryId = 2, isCompleted = true)
+    )
+    val home = HomeUi(
+        stats = GameStats(xp = 260, tasksCompleted = 24, focusSessions = 12, focusMinutes = 330, currentStreak = 5, bestStreak = 7),
+        goal = GoalUi(targetMinutes = 120, completedMinutes = 75, met = false),
+        focusMinutesToday = 75, sessionsToday = 3, completedToday = 2, pending = 6,
+        week = listOf(BarPoint("L", 2), BarPoint("M", 4), BarPoint("X", 1), BarPoint("J", 0), BarPoint("V", 5), BarPoint("S", 3), BarPoint("D", 2)),
+        upcoming = tasks.take(3),
+        categories = categories.associateBy { it.id }
+    )
+}
+
+class ScreensScreenshotTest {
+    @get:Rule
+    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_6.copy(screenHeight = 3400), maxPercentDifference = 0.1)
+
+    private val bar = PaddingValues(bottom = 96.dp)
+
+    @Composable
+    private fun Home() = HomeScreen(Samples.home, {}, {}, {}, {}, {}, {}, {}, {}, bar, now = Samples.NOW)
+
+    @Composable
+    private fun Tasks() = TasksScreen(Samples.tasks, Samples.categories, listOf("examen"), TaskFilterUi(category = null), {}, {}, {}, {}, bar)
+
+    @Test fun homeLight() = paparazzi.snapshot { Screen(false) { Home() } }
+    @Test fun homeDark() = paparazzi.snapshot { Screen(true) { Home() } }
+    @Test fun tasksLight() = paparazzi.snapshot { Screen(false) { Tasks() } }
+    @Test fun tasksDark() = paparazzi.snapshot { Screen(true) { Tasks() } }
+    @Test fun settingsLight() = paparazzi.snapshot {
+        Screen(false) { SettingsScreen(SettingsActions({}, {}, {}, {}, {}, {}, {}), onBack = {}) }
+    }
+}

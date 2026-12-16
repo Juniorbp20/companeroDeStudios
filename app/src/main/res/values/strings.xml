@@ -75,7 +75,7 @@
     <string name="modern_menu_section_backup">Datos y Copias de Seguridad</string>
     <string name="modern_menu_section_appearance">Apariencia</string>
     <string name="modern_menu_section_about">Aplicación y Soporte</string>
-    <string name="modern_menu_stats_desc">Métricas de horas y tendencias Recharts</string>
+    <string name="modern_menu_stats_desc">Métricas de horas y tendencias</string>
     <string name="modern_menu_calendar_desc">Vista mensual y entregas programadas</string>
     <string name="modern_menu_focus_desc">Temporizador Pomodoro con sonido</string>
     <string name="modern_menu_export_desc">Respaldo completo de tareas (JSON)</string>
@@ -419,4 +419,17 @@
     <string name="add_priority_high">🔴 Alta</string>
     <string name="chart_subtitle">Tareas completadas en los últimos 7 días · hoy en coral</string>
     <string name="calendar_empty_friendly">🌤️ Día libre: no tienes tareas para esta fecha</string>
+
+    <!-- Interfaz Compose -->
+    <string name="settings_title">Ajustes</string>
+    <string name="back">Volver</string>
+    <string name="home_week_title">Esta semana</string>
+    <string name="home_see_stats">Ver estadísticas</string>
+    <string name="home_goal_progress">%1$s de %2$s</string>
+    <string name="home_goal_start">Estudiar</string>
+    <string name="home_goal_edit">Cambiar</string>
+    <string name="settings_goal_value">%1$s h al día</string>
+    <string name="settings_goal_reminder">Recordatorio de la meta</string>
+    <string name="settings_goal_reminder_desc">Aviso si aún no has cumplido tu meta diaria</string>
+    <string name="settings_goal_option">%1$s h (%2$d min)</string>
 </resources>

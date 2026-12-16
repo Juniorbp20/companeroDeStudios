@@ -75,7 +75,7 @@
     <string name="modern_menu_section_backup">Data &amp; Backup</string>
     <string name="modern_menu_section_appearance">Appearance</string>
     <string name="modern_menu_section_about">App &amp; Support</string>
-    <string name="modern_menu_stats_desc">Study hours &amp; Recharts analytics</string>
+    <string name="modern_menu_stats_desc">Study hours &amp; analytics</string>
     <string name="modern_menu_calendar_desc">Monthly view &amp; scheduled deadlines</string>
     <string name="modern_menu_focus_desc">Pomodoro focus timer with alert chimes</string>
     <string name="modern_menu_export_desc">Complete tasks &amp; categories backup (JSON)</string>
@@ -419,4 +419,17 @@
     <string name="add_priority_high">🔴 High</string>
     <string name="chart_subtitle">Tasks completed in the last 7 days · today in coral</string>
     <string name="calendar_empty_friendly">🌤️ Free day: no tasks for this date</string>
+
+    <!-- Compose UI -->
+    <string name="settings_title">Settings</string>
+    <string name="back">Back</string>
+    <string name="home_week_title">This week</string>
+    <string name="home_see_stats">See statistics</string>
+    <string name="home_goal_progress">%1$s of %2$s</string>
+    <string name="home_goal_start">Study</string>
+    <string name="home_goal_edit">Change</string>
+    <string name="settings_goal_value">%1$s h per day</string>
+    <string name="settings_goal_reminder">Goal reminder</string>
+    <string name="settings_goal_reminder_desc">Notify me if I haven\'t reached my daily goal</string>
+    <string name="settings_goal_option">%1$s h (%2$d min)</string>
 </resources>
