@@ -25,3 +25,6 @@ keystore/
 
 # Capturas Paparazzi (se generan con recordPaparazziDebug)
 app/src/test/snapshots/
+
+# Clave de firma NO oficial, pública a propósito: el CD la usa si faltan los secrets.
+!ci/unofficial-release.jks

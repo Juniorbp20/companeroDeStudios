@@ -79,23 +79,46 @@ jobs:
 
       - name: Restore release keystore
         if: steps.version.outputs.publish == 'true'
+        id: signing
         env:
           KEYSTORE_BASE64: ${{ secrets.STUDYBUDDY_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.STUDYBUDDY_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.STUDYBUDDY_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.STUDYBUDDY_KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Falta el secret STUDYBUDDY_KEYSTORE_BASE64; no se publica una release sin firma oficial."
-            exit 1
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            {
+              echo "STUDYBUDDY_KEYSTORE_FILE=$RUNNER_TEMP/release.jks"
+              echo "STUDYBUDDY_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "STUDYBUDDY_KEY_ALIAS=$KEY_ALIAS"
+              echo "STUDYBUDDY_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "official=true" >> "$GITHUB_OUTPUT"
+          else
+            # Sin secrets: firma estable pero NO oficial (clave pública del repositorio),
+            # para que las releases se puedan instalar y actualizar entre sí.
+            echo "::warning::Sin secrets de firma: se usa la clave no oficial ci/unofficial-release.jks."
+            {
+              echo "STUDYBUDDY_KEYSTORE_FILE=$GITHUB_WORKSPACE/ci/unofficial-release.jks"
+              echo "STUDYBUDDY_KEYSTORE_PASSWORD=companero-ci"
+              echo "STUDYBUDDY_KEY_ALIAS=companero"
+              echo "STUDYBUDDY_KEY_PASSWORD=companero-ci"
+            } >> "$GITHUB_ENV"
+            echo "official=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          echo "STUDYBUDDY_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Build release APK
         if: steps.version.outputs.publish == 'true'
-        env:
-          STUDYBUDDY_KEYSTORE_PASSWORD: ${{ secrets.STUDYBUDDY_KEYSTORE_PASSWORD }}
-          STUDYBUDDY_KEY_ALIAS: ${{ secrets.STUDYBUDDY_KEY_ALIAS }}
-          STUDYBUDDY_KEY_PASSWORD: ${{ secrets.STUDYBUDDY_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          ./gradlew assembleRelease --no-daemon
+          # Comprueba que el APK no quedó firmado con la clave de debug aleatoria del runner.
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs app/build/outputs/apk/release/app-release.apk | tee certs.txt
+          if grep -q "CN=Android Debug" certs.txt; then
+            echo "::error::El APK salió firmado con la clave de debug; revisa la configuración de firma."
+            exit 1
+          fi
 
       - name: Publish GitHub Release
         if: steps.version.outputs.publish == 'true'
@@ -107,3 +130,4 @@ jobs:
           files: app/build/outputs/apk/release/app-release.apk
           generate_release_notes: true
           make_latest: true
+          body: ${{ steps.signing.outputs.official == 'false' && '⚠️ APK con firma no oficial (los secrets de firma no están configurados).' || '' }}
