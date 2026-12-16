@@ -14,6 +14,8 @@ import com.example.studybuddy.compose.screens.SettingsScreen
 import com.example.studybuddy.compose.screens.TaskFilterUi
 import com.example.studybuddy.compose.screens.TasksScreen
 import com.example.studybuddy.compose.screens.AgendaScreen
+import com.example.studybuddy.compose.screens.SubjectsScreen
+import com.example.studybuddy.compose.screens.SubjectDetailScreen
 import com.example.studybuddy.compose.screens.CalendarScreen
 import com.example.studybuddy.compose.screens.StatsScreen
 import com.example.studybuddy.compose.screens.StatsUi
@@ -114,6 +116,39 @@ class ScreensScreenshotTest {
     }
     @Test fun achievementsLight() = paparazzi.snapshot {
         Screen(false) { AchievementsScreen(Samples.home.stats, setOf("first_task", "tasks_10", "first_focus", "streak_3"), {}) }
+    }
+
+    private val subjClasses = listOf(
+        com.example.studybuddy.model.ClassSession(1, 2, com.example.studybuddy.subjects.SubjectTime.weekdayOf(Samples.NOW), 8 * 60 + 30, 10 * 60, "Aula 204"),
+        com.example.studybuddy.model.ClassSession(2, 3, com.example.studybuddy.subjects.SubjectTime.weekdayOf(Samples.NOW), 12 * 60, 13 * 60 + 30, "Lab B"),
+        com.example.studybuddy.model.ClassSession(3, 2, java.util.Calendar.FRIDAY, 10 * 60, 11 * 60, "")
+    )
+    private val subjExams = listOf(
+        com.example.studybuddy.model.Exam(1, 2, "Parcial temas 1–4", Samples.NOW + 2 * 86_400_000L, "Repasar mitosis"),
+        com.example.studybuddy.model.Exam(2, 3, "Entrega final", Samples.NOW + 9 * 86_400_000L),
+        com.example.studybuddy.model.Exam(3, 2, "Quiz rápido", Samples.NOW)
+    )
+    private val subjNotes = listOf(
+        com.example.studybuddy.model.Note(1, 2, "La fotosíntesis ocurre en los cloroplastos.", Samples.NOW, pinned = true),
+        com.example.studybuddy.model.Note(2, 2, "Preguntar al profe por el tema 5.", Samples.NOW - 86_400_000L)
+    )
+
+    @Test fun subjectsLight() = paparazzi.snapshot {
+        Screen(false) {
+            SubjectsScreen(Samples.categories, subjClasses, subjExams, mapOf(2 to 2), Samples.NOW, {}, {}, bar)
+        }
+    }
+    @Test fun subjectDetailDark() = paparazzi.snapshot {
+        Screen(true) {
+            SubjectDetailScreen(Samples.categories[1], subjClasses.filter { it.categoryId == 2 }, subjExams.filter { it.categoryId == 2 },
+                subjNotes, Samples.NOW, 0, {}, {}, {}, {}, {})
+        }
+    }
+    @Test fun subjectNotesLight() = paparazzi.snapshot {
+        Screen(false) {
+            SubjectDetailScreen(Samples.categories[1], subjClasses.filter { it.categoryId == 2 }, subjExams.filter { it.categoryId == 2 },
+                subjNotes, Samples.NOW, 1, {}, {}, {}, {}, {})
+        }
     }
 
     @Test fun settingsLight() = paparazzi.snapshot {

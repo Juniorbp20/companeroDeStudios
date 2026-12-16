@@ -59,6 +59,8 @@ import com.example.studybuddy.compose.screens.FocusRoute
 import com.example.studybuddy.compose.screens.AgendaRoute
 import com.example.studybuddy.compose.screens.CalendarRoute
 import com.example.studybuddy.compose.screens.StatsRoute
+import com.example.studybuddy.compose.screens.SubjectsRoute
+import com.example.studybuddy.compose.screens.SubjectDetailRoute
 import com.example.studybuddy.compose.screens.AchievementsRoute
 import com.example.studybuddy.compose.screens.HomeRoute
 import com.example.studybuddy.compose.screens.SettingsActions
@@ -72,13 +74,6 @@ import com.example.studybuddy.model.Task
 import com.example.studybuddy.ui.TaskViewModel
 import kotlinx.coroutines.launch
 
-/**
- * Pantallas que todavía se abren como actividades clásicas mientras se migran a Compose.
- * Devuelve true si la ruta se ha abierto fuera de Compose.
- */
-fun interface LegacyLauncher {
-    fun open(route: String): Boolean
-}
 
 private val springSpec = spring<androidx.compose.ui.unit.IntOffset>(
     dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMediumLow
@@ -88,7 +83,6 @@ private val springSpec = spring<androidx.compose.ui.unit.IntOffset>(
 fun CompaneroApp(
     vm: TaskViewModel,
     settingsActions: SettingsActions,
-    legacy: LegacyLauncher,
     externalRoute: String?,
     onExternalRouteHandled: () -> Unit,
     exactAlarmPrompt: Boolean = false,
@@ -107,7 +101,6 @@ fun CompaneroApp(
             autoStartFocus = true
             Routes.FOCUS
         } else target
-        if (legacy.open(route)) return
         if (route in Routes.TABS) {
             navController.navigate(route) {
                 popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -209,6 +202,13 @@ fun CompaneroApp(
                     },
                     contentPadding = barPadding
                 )
+            }
+            composable(Routes.SUBJECTS, enterTransition = { fadeIn() + scaleIn(initialScale = 0.96f) }, exitTransition = { fadeOut() }) {
+                SubjectsRoute(onOpenSubject = { go(Routes.subjectDetail(it)) }, contentPadding = barPadding)
+            }
+            composable(Routes.SUBJECT_DETAIL, arguments = listOf(navArgument("id") { type = NavType.IntType })) { e ->
+                val id = e.arguments?.getInt("id") ?: return@composable
+                SubjectDetailRoute(id = id, onBack = { navController.popBackStack() })
             }
             composable(Routes.CALENDAR) {
                 CalendarRoute(vm, onBack = { navController.popBackStack() }, onOpenTask = { go(Routes.taskDetail(it)) }, onToggle = toggle)

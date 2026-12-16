@@ -404,6 +404,7 @@
     <string name="exam_tomorrow">Tomorrow</string>
     <string name="exam_in_days">%1$d days</string>
     <string name="exam_past">Past</string>
+    <string name="exam_days_short">days</string>
     <string name="note_add_title">New note</string>
     <string name="note_hint">Write your note…</string>
     <string name="note_pin">Pin / unpin</string>

@@ -22,7 +22,6 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.example.studybuddy.compose.CompaneroApp
-import com.example.studybuddy.compose.LegacyLauncher
 import com.example.studybuddy.compose.nav.Routes
 import com.example.studybuddy.compose.screens.SettingsActions
 import com.example.studybuddy.compose.theme.CompaneroTheme
@@ -108,7 +107,6 @@ class MainActivity : AppCompatActivity() {
                         onCheckUpdates = ::checkForUpdates,
                         onOpenStats = {}, onOpenCalendar = {}, onOpenAchievements = {}
                     ),
-                    legacy = LegacyLauncher(::openLegacy),
                     externalRoute = pendingRoute,
                     onExternalRouteHandled = { pendingRoute = null },
                     exactAlarmPrompt = exactAlarmPrompt,
@@ -136,15 +134,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Pantallas aún no migradas a Compose: se abren como actividades. */
-    private fun openLegacy(route: String): Boolean {
-        val intent = when {
-            route == Routes.SUBJECTS -> Intent(this, SubjectsActivity::class.java)
-            else -> null
-        } ?: return false
-        startActivity(intent)
-        return true
-    }
 
     /** La antigua "sincronización" era simulada; se cancela el trabajo periódico heredado. */
     private fun cancelLegacySyncWork() {

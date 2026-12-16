@@ -422,14 +422,14 @@ fun NewCategoryDialog(onDismiss: () -> Unit, onCreate: (String, String, Int) -> 
 }
 
 /** El selector de fecha trabaja en medianoche UTC: convierte desde/hacia la fecha local. */
-private fun localDateAsUtc(local: Long): Long {
+internal fun localDateAsUtc(local: Long): Long {
     val l = Calendar.getInstance().apply { timeInMillis = local }
     return Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
         clear(); set(l.get(Calendar.YEAR), l.get(Calendar.MONTH), l.get(Calendar.DAY_OF_MONTH))
     }.timeInMillis
 }
 
-private fun withUtcDate(local: Long, utcMidnight: Long): Long {
+internal fun withUtcDate(local: Long, utcMidnight: Long): Long {
     val u = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply { timeInMillis = utcMidnight }
     return Calendar.getInstance().apply {
         timeInMillis = local
